@@ -37,21 +37,46 @@
         .btn-search:hover { background-color: #1e40af; }
         
         .btn-blue { background-color: #059669; color: white; padding: 11px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 5px; transition: opacity .15s; }
-        .btn-orange { background-color: #ea580c; color: white; padding: 11px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; }
+        .btn-orange { background-color: #ea580c; color: white; padding: 11px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; transition: opacity .15s; }
+        .btn-orange:disabled { opacity: 0.75; cursor: not-allowed; }
 
         /* Register Ticket - loading/generating animation */
         .btn-blue:disabled { opacity: 0.75; cursor: not-allowed; }
         .btn-spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.45); border-top-color: #ffffff; border-radius: 50%; vertical-align: middle; margin-right: 8px; animation: btnSpin 0.7s linear infinite; }
         @keyframes btnSpin { to { transform: rotate(360deg); } }
+
+        /* ── Toast notification system ─────────────────────────────────── */
+        .toast-stack { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column-reverse; gap: 10px; max-width: 340px; }
+        @media (max-width: 480px) {
+            .toast-stack { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+        }
+        .toast-item { background: #1e293b; color: white; padding: 12px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,0.18); display: flex; align-items: flex-start; gap: 10px; animation: toastIn .22s ease-out; border-left: 4px solid #64748b; }
+        .toast-item.toast-success { border-left-color: #059669; }
+        .toast-item.toast-error { border-left-color: #ef476f; }
+        .toast-item.toast-info { border-left-color: #2563eb; }
+        .toast-item.toast-leaving { animation: toastOut .18s ease-in forwards; }
+        .toast-icon { flex-shrink: 0; }
+        .toast-msg { flex: 1; line-height: 1.4; }
+        .toast-close { cursor: pointer; opacity: .6; font-weight: 900; flex-shrink: 0; }
+        .toast-close:hover { opacity: 1; }
+        @keyframes toastIn { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes toastOut { to { opacity: 0; transform: translateX(20px); } }
+
+        /* ── Row flash highlight after an override is applied ─────────── */
+        @keyframes rowFlashHighlight {
+            0%   { background-color: #fed7aa; }
+            100% { background-color: transparent; }
+        }
+        .row-flash-highlight td { animation: rowFlashHighlight 1.6s ease-out; }
         
         /* Fluid Metrics Grid Engine */
-        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 20px; }
         @media (max-width: 650px) { 
             .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } 
         }
-        .metric-card { color: white; padding: 12px; border-radius: 8px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        .metric-title { font-size: 11px; text-transform: uppercase; font-weight: 600; opacity: 0.9; }
-        .metric-value { font-size: 22px; font-weight: bold; margin-top: 2px; }
+        .metric-card { color: white; padding: 9px; border-radius: 8px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .metric-title { font-size: 10px; text-transform: uppercase; font-weight: 600; opacity: 0.9; }
+        .metric-value { font-size: 18px; font-weight: bold; margin-top: 2px; }
         
         /* Upgraded Control Bar Auto-Layout Fluid Grid */
         .controls-bar { background: #fff; padding: 15px; border-radius: 8px 8px 0 0; border: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; align-items: center; }
@@ -64,16 +89,49 @@
         .pipeline-table { width: 100%; border-collapse: collapse; min-width: 750px; font-size: 13px; }
         .pipeline-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; text-align: left; padding: 12px; }
         .pipeline-table td { padding: 12px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+
+        /* Selectable Job Cards -> Administration Modify Overrides auto-fill */
+        .job-row-selectable { cursor: pointer; transition: background-color .15s; }
+        .job-row-selectable:hover { background-color: #f8fafc; }
+        .job-row-selected { background-color: #eff6ff; box-shadow: inset 4px 0 0 #1e3a8a; }
+        .job-row-selected:hover { background-color: #eff6ff; }
+        .job-selected-badge { display: none; background: #1e3a8a; color: white; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 20px; margin-bottom: 10px; }
+        #overrideForm.has-selection .job-selected-badge { display: inline-flex; align-items: center; gap: 6px; }
         
         /* Status Tags Styling Matrix */
         .status-tag { padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; color: white; display: inline-block; white-space: nowrap; }
         .status-Pending { background: #ea580c; } 
+        .status-PendingforQuotation { background: #f59e0b; } /* NEW: Pending for Quotation status */
         .status-Ongoing { background: #2563eb; } 
         .status-WarrantyPending { background: #6366f1; } 
         .status-Completed { background: #059669; } 
         .status-Returned { background: #b91c1c; } 
         .status-CantRepair { background: #ef476f; }
         .status-WarrantyClaimed { background: #7c3aed; }
+        .status-CustomerHold { background: #0891b2; } /* NEW v10.6: Customer Hold status */
+
+        /* NEW v10.6: Customer Informed label — reuses the same visual language as Handover */
+        .informed-label { font-size: 10px; color: #0891b2; font-weight: bold; }
+
+        /* NEW v11.3: "Mark Customer Informed" button + running count badge */
+        .btn-informed { background: #ecfeff; color: #0891b2; border: 1px solid #a5f3fc; padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; }
+        .btn-informed:hover { background: #cffafe; }
+        .btn-informed:disabled { opacity: 0.6; cursor: not-allowed; }
+        .informed-count-badge { background: #0891b2; color: white; border-radius: 10px; padding: 0 6px; font-size: 10px; font-weight: 800; min-width: 14px; text-align: center; }
+
+        /* NEW v11.3: Cross-portal notification bell + dropdown panel */
+        .notif-bell-wrap { position: relative; }
+        .btn-notif-bell { background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; position: relative; }
+        .btn-notif-bell:hover { background: #dbeafe; }
+        .notif-badge { background: #dc2626; color: white; font-size: 10px; font-weight: 800; border-radius: 10px; padding: 1px 6px; position: absolute; top: -7px; right: -7px; }
+        .notif-panel { position: absolute; top: calc(100% + 8px); right: 0; width: 340px; max-height: 420px; overflow-y: auto; background: white; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); z-index: 5000; }
+        .notif-panel-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-weight: bold; font-size: 12px; color: #1e3a8a; position: sticky; top: 0; background: white; }
+        .notif-panel-header button { background: #1e3a8a; color: white; border: none; padding: 4px 10px; border-radius: 5px; font-size: 11px; cursor: pointer; font-weight: bold; }
+        .notif-item { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-size: 12px; }
+        .notif-item.unread { background: #eff6ff; }
+        .notif-item .notif-meta { display: flex; justify-content: space-between; color: #94a3b8; font-size: 10px; margin-bottom: 3px; }
+        .notif-item .notif-note { color: #64748b; margin-top: 3px; }
+        .notif-empty { text-align: center; color: #94a3b8; font-size: 12px; padding: 22px 10px; }
 
         /* Toggle Switch styling for Handover Options */
         .switch-container { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: bold; color: #475569; margin-top: 6px; }
@@ -89,8 +147,70 @@
         .admin-timeline-node { border-bottom: 1px dashed #cbd5e1; padding-bottom: 8px; margin-bottom: 8px; }
         .admin-timeline-node:last-child { border: none; margin: 0; padding: 0; }
         .admin-thumb { width: 50px; height: 50px; object-fit: cover; border-radius: 4px; margin: 5px 5px 0 0; cursor: pointer; border: 1px solid #cbd5e1; background-color: #000; }
+
+        /* ── Facebook-style Activity Feed for Admin's View History panel (NEW) ── */
+        .admin-feed-refresh-row { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+        .admin-activity-feed { display: flex; flex-direction: column; gap: 12px; }
+        .admin-comment-item { display: flex; gap: 10px; align-items: flex-start; }
+        .admin-comment-avatar { width: 34px; height: 34px; border-radius: 50%; background: #1e3a8a; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0; overflow: hidden; padding: 0; }
+        .admin-comment-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .admin-comment-bubble { background: white; border: 1px solid #e2e8f0; border-radius: 14px; padding: 9px 13px; flex: 1; min-width: 0; }
+        .admin-comment-bubble-head { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 9px; margin-bottom: 3px; }
+        .admin-comment-author { font-weight: 700; font-size: 12.5px; color: #1e293b; }
+        .admin-comment-time { font-size: 10.5px; color: #94a3b8; }
+        .admin-comment-status-chip { padding: 2px 8px; border-radius: 20px; font-size: 9.5px; font-weight: 700; color: #fff; text-transform: uppercase; white-space: nowrap; }
+        .admin-comment-notes { font-size: 12.5px; color: #475569; line-height: 1.4; white-space: pre-wrap; word-break: break-word; }
+        .admin-comment-images { display: flex; flex-wrap: wrap; margin-top: 6px; }
+        body.dark-mode .admin-comment-bubble { background: #1e293b; border-color: #334155; }
+        body.dark-mode .admin-comment-author { color: #e2e8f0; }
+        body.dark-mode .admin-comment-time { color: #64748b; }
+        body.dark-mode .admin-comment-notes { color: #cbd5e1; }
         
         .lightbox-modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); align-items: center; justify-content: center; }
+
+        /* ── Admin Tab Nav (Pipeline / Invoices) ─────────────────────────── */
+        .admin-tab-nav { max-width: 1700px; margin: 0 auto 18px; display: flex; gap: 8px; }
+        .admin-tab-btn { background: white; border: 1px solid #e2e8f0; color: #475569; padding: 9px 18px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; transition: all .15s; }
+        .admin-tab-btn:hover { background: #f8fafc; }
+        .admin-tab-btn.active { background: #1e3a8a; color: white; border-color: #1e3a8a; }
+        body.dark-mode .admin-tab-btn { background: #1e293b; border-color: #334155; color: #cbd5e1; }
+        body.dark-mode .admin-tab-btn.active { background: #2563eb; border-color: #2563eb; color: white; }
+
+        /* ── Invoices tab view ────────────────────────────────────────────── */
+        .invoices-container { max-width: 1700px; margin: 0 auto; }
+        .invoice-status-tag { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+        .invoice-status-Paid { background: #d1fae5; color: #059669; }
+        .invoice-status-Partial { background: #fef3c7; color: #b45309; }
+        .invoice-status-Unpaid { background: #fee2e2; color: #b91c1c; }
+        .btn-invoice-link { display: inline-flex; align-items: center; gap: 5px; color: #fff; background: linear-gradient(135deg, #8b5cf6, #6d28d9); margin-left: 10px; margin-top: 6px; cursor: pointer; font-size: 11px; font-weight: 800; padding: 6px 13px; border-radius: 20px; text-decoration: none; box-shadow: 0 2px 6px rgba(109,40,217,0.35); transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+        .btn-invoice-link:hover { transform: translateY(-1px); box-shadow: 0 5px 12px rgba(109,40,217,0.45); background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+        .btn-invoice-link:active { transform: translateY(0); box-shadow: 0 2px 5px rgba(109,40,217,0.35); }
+
+        /* Pill-button treatment for the job queue's View History / Reprint Card actions, matching the Invoice button */
+        .btn-pill-action { display: inline-flex; align-items: center; gap: 5px; color: #fff; margin-top: 6px; cursor: pointer; font-size: 11px; font-weight: 800; padding: 6px 13px; border-radius: 20px; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+        .btn-pill-action:active { transform: translateY(0); }
+        .btn-history-link { background: linear-gradient(135deg, #38bdf8, #2563eb); box-shadow: 0 2px 6px rgba(37,99,235,0.35); }
+        .btn-history-link:hover { transform: translateY(-1px); box-shadow: 0 5px 12px rgba(37,99,235,0.45); background: linear-gradient(135deg, #60c8fb, #3b82f6); }
+        .btn-print-link { background: linear-gradient(135deg, #34d399, #059669); box-shadow: 0 2px 6px rgba(5,150,105,0.35); margin-left: 10px; }
+        .btn-print-link:hover { transform: translateY(-1px); box-shadow: 0 5px 12px rgba(5,150,105,0.45); background: linear-gradient(135deg, #5eead4, #10b981); }
+
+        /* ── Invoice editor modal ─────────────────────────────────────────── */
+        .invoice-modal-overlay { display: none; position: fixed; z-index: 10001; left: 0; top: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.55); align-items: flex-start; justify-content: center; overflow-y: auto; padding: 30px 12px; }
+        .invoice-modal-box { background: white; border-radius: 10px; width: 100%; max-width: 780px; padding: 22px; box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
+        body.dark-mode .invoice-modal-box { background: #1e293b; color: #e2e8f0; }
+        .invoice-modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .invoice-modal-header h2 { margin: 0; border: none; padding: 0; }
+        .invoice-close-x { cursor: pointer; font-size: 22px; font-weight: 900; color: #94a3b8; }
+        .invoice-line-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+        .invoice-line-table th { text-align: left; font-size: 10px; text-transform: uppercase; color: #64748b; padding: 4px 6px; }
+        .invoice-line-table td { padding: 4px 6px; }
+        .invoice-line-table input, .invoice-line-table select { padding: 6px; font-size: 12px; }
+        .invoice-line-remove { color: #ef476f; cursor: pointer; font-weight: 900; padding: 0 6px; }
+        .invoice-totals-box { background: #f8fafc; border-radius: 8px; padding: 14px; margin-top: 12px; }
+        body.dark-mode .invoice-totals-box { background: #0f172a; }
+        .invoice-totals-row { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; }
+        .invoice-totals-row.grand-total { font-size: 16px; font-weight: 900; border-top: 1px dashed #cbd5e1; margin-top: 6px; padding-top: 8px; }
+        .btn-add-line { background: #eff6ff; color: #1e3a8a; border: 1px dashed #93c5fd; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
         .lightbox-content { max-width: 80%; max-height: 80%; border-radius: 6px; }
         .lightbox-close { position: absolute; top: 20px; right: 30px; color: white; font-size: 35px; font-weight: bold; cursor: pointer; }
         .alert-toast { font-size: 11px; font-weight: bold; margin-top: 4px; display: none; }
@@ -124,21 +244,140 @@
         /* ── Login Gate ─────────────────────────────────────────────────── */
         .login-gate { position: fixed; inset: 0; background: linear-gradient(135deg, #1e3a8a, #0f172a); display: flex; align-items: center; justify-content: center; z-index: 20000; }
         .login-box { background: white; padding: 32px 28px; border-radius: 12px; width: 320px; max-width: 88vw; box-shadow: 0 15px 45px rgba(0,0,0,0.35); }
+        .login-logo { display: block; max-width: 140px; max-height: 90px; width: auto; height: auto; margin: 0 auto 16px; object-fit: contain; }
         .login-box h2 { text-align: center; margin-top: 0; margin-bottom: 18px; }
         .login-error { color: #b91c1c; font-size: 12px; font-weight: bold; margin-top: 10px; text-align: center; display: none; }
         .login-hint { font-size: 11px; color: #94a3b8; text-align: center; margin-top: 12px; }
 
         /* ── Session Bar ────────────────────────────────────────────────── */
         .session-bar { display: flex; justify-content: space-between; align-items: center; background: white; padding: 10px 16px; border-radius: 8px; margin: 0 auto 16px auto; max-width: 1700px; border: 1px solid #e2e8f0; font-size: 13px; font-weight: 600; }
+
+        /* ── Profile settings (NEW v11.10) ──────────────────────────────── */
+        .btn-profile-avatar { background: #eff6ff; border: 1px solid #93c5fd; padding: 0; border-radius: 50%; cursor: pointer; width: 34px; height: 34px; flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .btn-profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .btn-profile-avatar .avatar-fallback-a { width: 100%; height: 100%; background: #2563eb; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; }
+        .profile-modal-box { background: white; border-radius: 10px; width: 100%; max-width: 380px; padding: 22px; box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
+        body.dark-mode .profile-modal-box { background: #1e293b; color: #e2e8f0; }
+        .profile-pic-row-a { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 18px; }
+        .profile-pic-preview-a { width: 88px; height: 88px; border-radius: 50%; overflow: hidden; border: 2px solid #2563eb; display: flex; align-items: center; justify-content: center; background: #2563eb; }
+        .profile-pic-preview-a img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-pic-preview-a .avatar-fallback-a { color: #fff; font-weight: 800; font-size: 26px; background: transparent; }
+        .profile-section-label-a { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; margin: 16px 0 8px; border-top: 1px solid #e2e8f0; padding-top: 14px; }
+        .profile-section-label-a:first-of-type { border-top: none; margin-top: 0; padding-top: 0; }
+        .user-avatar-thumb { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 6px; border: 1px solid #e2e8f0; }
+        .user-avatar-thumb-fallback { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #2563eb; color: #fff; font-size: 11px; font-weight: 800; vertical-align: middle; margin-right: 6px; }
+        /* Small Workshop Distribution Chart */
+        .wschart-row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 12px; }
+        .wschart-row:last-child { margin-bottom: 0; }
+        .wschart-label { width: 42%; flex-shrink: 0; color: #475569; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .wschart-track { flex: 1; background: #f1f5f9; border-radius: 4px; height: 16px; position: relative; overflow: hidden; }
+        .wschart-fill { height: 100%; border-radius: 4px; transition: width .3s ease; }
+        .wschart-value { width: 26px; text-align: right; font-weight: 800; color: #1e293b; font-size: 12px; }
+        .dist-chart-slider { display: flex; width: 200%; transition: transform .35s ease; }
+        .dist-chart-slider.showing-tech { transform: translateX(-50%); }
+        .dist-chart-pane { width: 50%; flex-shrink: 0; box-sizing: border-box; padding-right: 4px; }
+        .dist-chart-viewport { overflow: hidden; }
+
+        /* NEW: "Jobs by Workshop" chart + "Oldest Jobs" slideshow side-by-side layout */
+        .dashboard-panels-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+        .dashboard-panels-row .card { margin-bottom: 0; display: flex; flex-direction: column; }
+        .collapsible-section { border-radius: 10px; }
+        .collapsible-header { display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; background: white; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 16px; font-size: 13px; font-weight: 700; color: #1e3a8a; box-shadow: 0 2px 6px rgba(0,0,0,0.03); margin-bottom: 12px; }
+        .collapsible-header:hover { background: #f8fafc; }
+        .collapsible-chevron { font-size: 13px; color: #64748b; transition: transform .25s ease; }
+        .collapsible-section.collapsed .collapsible-chevron { transform: rotate(-90deg); }
+        .collapsible-section.collapsed .dashboard-panels-row { display: none; }
+        body.dark-mode .collapsible-header { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+        body.dark-mode .collapsible-header:hover { background: #263449; }
+        @media (max-width: 900px) {
+            .dashboard-panels-row { grid-template-columns: 1fr; }
+        }
+
+        /* Oldest Jobs slideshow */
+        .oldest-jobs-slideshow { position: relative; flex: 1; display: flex; flex-direction: column; }
+        .oldest-slide-viewport { position: relative; min-height: 168px; }
+        .oldest-slide { display: none; animation: oldestFadeIn .35s ease; }
+        .oldest-slide.active { display: block; }
+        @keyframes oldestFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+        .oldest-slide-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+        .oldest-slide-jobnum { font-size: 16px; font-weight: 800; color: #1e3a8a; }
+        .oldest-slide-age { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 20px; color: white; white-space: nowrap; }
+        .oldest-slide-row { font-size: 12.5px; color: #475569; margin-bottom: 5px; line-height: 1.5; }
+        .oldest-slide-row strong { color: #1e293b; }
+        .oldest-slide-empty { font-size: 12px; color: #94a3b8; text-align: center; padding: 30px 0; }
+        .oldest-slide-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; }
+        .oldest-slide-nav button { background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-weight: 800; font-size: 12px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+        .oldest-slide-nav button:hover { background: #dbeafe; }
+        .oldest-slide-dots { display: flex; gap: 6px; }
+        .oldest-slide-dot { width: 7px; height: 7px; border-radius: 50%; background: #cbd5e1; cursor: pointer; transition: background .15s, transform .15s; }
+        .oldest-slide-dot.active { background: #1e3a8a; transform: scale(1.25); }
+        body.dark-mode .oldest-slide-row { color: #94a3b8; }
+        body.dark-mode .oldest-slide-row strong { color: #e2e8f0; }
+        body.dark-mode .oldest-slide-jobnum { color: #93c5fd; }
+        body.dark-mode .oldest-slide-dot { background: #334155; }
+        body.dark-mode .oldest-slide-dot.active { background: #93c5fd; }
+        body.dark-mode .oldest-slide-nav button { background: #0c2440; border-color: #1e3a8a; color: #93c5fd; }
+
         .btn-logout { background: #dc2626; color: white; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px; }
         .btn-logout:hover { background: #b91c1c; }
+
+        /* ── Dark Mode Toggle Switch (reuses .switch-container/.switch/.slider) ── */
+        .theme-toggle-wrap { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: bold; color: #475569; }
+        .theme-toggle-wrap .switch { width: 34px; height: 20px; }
+
+        /* ══════════════════════════════ DARK MODE OVERRIDES ══════════════════════════════
+           Purely additive: only applies when <body> has class "dark-mode". Nothing above
+           this block is modified, so light mode (the default) is completely unaffected. */
+        body.dark-mode { background-color: #0f172a; color: #e2e8f0; }
+        body.dark-mode .theme-toggle-wrap { color: #cbd5e1; }
+        body.dark-mode .card { background: #1e293b; border-color: #334155; box-shadow: 0 4px 10px rgba(0,0,0,0.35); }
+        body.dark-mode h2 { color: #93c5fd; border-bottom-color: #334155; }
+        body.dark-mode label { color: #94a3b8; }
+        body.dark-mode input, body.dark-mode select, body.dark-mode textarea {
+            background-color: #0f172a; border-color: #334155; color: #e2e8f0;
+        }
+        body.dark-mode input::placeholder, body.dark-mode textarea::placeholder { color: #64748b; }
+        body.dark-mode .controls-bar { background: #1e293b; border-color: #334155; }
+        body.dark-mode .date-filter-bar { background: #1e293b; border-color: #334155; }
+        body.dark-mode .table-responsive-wrapper { background: #1e293b; border-color: #334155; }
+        body.dark-mode .pipeline-table th { background: #0f172a; border-bottom-color: #334155; color: #93c5fd; }
+        body.dark-mode .pipeline-table td { border-bottom-color: #334155; color: #e2e8f0; }
+        body.dark-mode .job-row-selectable:hover { background-color: #1e293b; }
+        body.dark-mode .job-row-selected { background-color: #1e3a5f; box-shadow: inset 4px 0 0 #60a5fa; }
+        body.dark-mode .job-row-selected:hover { background-color: #1e3a5f; }
+        body.dark-mode .suggest-dropdown { background: #1e293b; border-color: #334155; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+        body.dark-mode .suggest-item { color: #e2e8f0; border-bottom-color: #334155; }
+        body.dark-mode .suggest-item:hover, body.dark-mode .suggest-item.active { background: #334155; color: #93c5fd; }
+        body.dark-mode .suggest-item strong { color: #93c5fd; }
+        body.dark-mode .history-inline-panel { background: #0f172a; border-color: #334155; }
+        body.dark-mode .admin-timeline-node { border-bottom-color: #334155; }
+        body.dark-mode .session-bar { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+        body.dark-mode .notif-panel { background: #1e293b; border-color: #334155; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        body.dark-mode .notif-panel-header { background: #1e293b; border-bottom-color: #334155; color: #93c5fd; }
+        body.dark-mode .notif-item { border-bottom-color: #334155; }
+        body.dark-mode .notif-item.unread { background: #0c2440; }
+        body.dark-mode .notif-item .notif-meta { color: #64748b; }
+        body.dark-mode .notif-item .notif-note { color: #94a3b8; }
+        body.dark-mode .login-box { background: #1e293b; color: #e2e8f0; }
+        body.dark-mode .login-hint { color: #94a3b8; }
+        body.dark-mode .success-banner { background: #052e1f; color: #6ee7b7; border-color: #065f46; }
+        body.dark-mode .wschart-label, body.dark-mode .wschart-value { color: #e2e8f0; }
+        body.dark-mode .wschart-track { background: #0f172a; }
+        /* Re-tint a handful of hardcoded light-theme inline text colors used inside the
+           dynamically-rendered pipeline rows/history log, so they stay readable on dark backgrounds */
+        body.dark-mode [style*="color:#1e3a8a"] { color: #60a5fa !important; }
+        body.dark-mode [style*="color:#64748b"] { color: #94a3b8 !important; }
     </style>
 </head>
 <body>
 
+<!-- ── Toast notification stack (non-blocking success/error messages) ─── -->
+<div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
 <!-- ── Login Gate (blocks access until valid technician/admin login) ──── -->
 <div id="loginGate" class="login-gate">
     <div class="login-box">
+        <img src="logo.png" alt="Company Logo" class="login-logo" onerror="this.style.display='none';">
         <h2>🔒 SAP Admin Access</h2>
         <form id="loginForm">
             <div class="form-group">
@@ -153,15 +392,82 @@
             <div class="login-error" id="loginError">Invalid username or password.</div>
         </form>
         <div class="login-hint">Use your Technicians sheet credentials to sign in.</div>
+        <div class="login-hint" style="color:#1e3a8a; font-weight:700; margin-top:4px;">🛡️ For full access, use your Super Admin login details.</div>
+        <div class="theme-toggle-wrap" style="justify-content:center; margin-top:14px;">
+            <label class="switch">
+                <input type="checkbox" id="darkModeToggleLogin" onchange="toggleDarkMode(this.checked)">
+                <span class="slider"></span>
+            </label>
+            🌙 Dark Mode
+        </div>
     </div>
 </div>
 
 <div class="session-bar" id="sessionBar" style="display:none;">
     <span>👤 Logged in as <strong id="loggedInTechName">—</strong></span>
-    <button class="btn-logout" onclick="logoutAdmin()">Logout</button>
+    <div style="display:flex; align-items:center; gap:10px;">
+        <div class="theme-toggle-wrap">
+            <label class="switch">
+                <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode(this.checked)">
+                <span class="slider"></span>
+            </label>
+            🌙 Dark Mode
+        </div>
+        <div class="theme-toggle-wrap">
+            <label class="switch">
+                <input type="checkbox" id="desktopNotifToggle" onchange="toggleDesktopNotifications(this.checked)">
+                <span class="slider"></span>
+            </label>
+            🖥️ Desktop Alerts
+        </div>
+        <div class="notif-bell-wrap">
+            <button type="button" class="btn-notif-bell" onclick="toggleNotifPanel()" aria-label="View recent job update notifications">🔔 <span class="notif-badge" id="notifBadge" style="display:none;">0</span></button>
+            <div class="notif-panel" id="notifPanel" style="display:none;">
+                <div class="notif-panel-header">
+                    <span>🔔 Recent Job Updates</span>
+                    <button type="button" onclick="clearViewedNotifications()">Clear</button>
+                </div>
+                <div class="notif-list" id="notifList"><div class="notif-empty">Loading...</div></div>
+            </div>
+        </div>
+        <button type="button" class="btn-profile-avatar" id="profileAvatarBtnA" onclick="openProfileModalA()" title="Profile Settings"><span class="avatar-fallback-a" id="profileAvatarFallbackA">?</span><img id="profileAvatarImgA" style="display:none;"></button>
+        <button class="btn-logout" onclick="logoutAdmin()">Logout</button>
+    </div>
 </div>
 
-<div class="dashboard-container">
+<!-- ── Profile Settings Modal (NEW v11.10) ── -->
+<div class="invoice-modal-overlay" id="profileModalOverlayA">
+    <div class="profile-modal-box" onclick="event.stopPropagation()">
+        <div class="invoice-modal-header"><h2>👤 Profile Settings</h2><span class="invoice-close-x" onclick="closeProfileModalA()">×</span></div>
+
+        <div class="profile-pic-row-a">
+            <div class="profile-pic-preview-a" id="profilePicPreviewWrapA">
+                <span class="avatar-fallback-a" id="profilePicPreviewFallbackA">?</span>
+                <img id="profilePicPreviewImgA" style="display:none;">
+            </div>
+            <input type="file" accept="image/*" id="profilePicFileInputA" onchange="handleProfilePicSelectedA(event)" style="width:auto;">
+        </div>
+
+        <div class="profile-section-label-a">Change Password (optional)</div>
+        <div style="margin-bottom:10px;"><label style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; display:block; margin-bottom:4px;">New Password</label><input type="password" id="profileNewPasswordA" placeholder="Leave blank to keep current password" style="width:100%; padding:9px; border:1px solid #cbd5e1; border-radius:6px;"></div>
+        <div style="margin-bottom:10px;"><label style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; display:block; margin-bottom:4px;">Confirm New Password</label><input type="password" id="profileConfirmPasswordA" placeholder="Re-enter new password" style="width:100%; padding:9px; border:1px solid #cbd5e1; border-radius:6px;"></div>
+
+        <div class="profile-section-label-a">Confirm It's You</div>
+        <div style="margin-bottom:14px;"><label style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; display:block; margin-bottom:4px;">Current Password</label><input type="password" id="profileCurrentPasswordA" placeholder="Required to save any change" style="width:100%; padding:9px; border:1px solid #cbd5e1; border-radius:6px;"></div>
+
+        <button type="button" class="btn-history-link" style="width:100%; justify-content:center;" onclick="submitProfileUpdateA()" id="profileSaveBtnA">Save Changes</button>
+        <div id="profileModalMsgA" class="alert-toast" style="text-align:center; font-size:12px; padding:8px; border-radius:6px;"></div>
+    </div>
+</div>
+
+<div class="admin-tab-nav">
+    <button type="button" class="admin-tab-btn active" id="tabBtnPipeline" onclick="switchAdminTab('pipeline')">📋 Jobs Dashboard</button>
+    <button type="button" class="admin-tab-btn" id="tabBtnInvoices" onclick="switchAdminTab('invoices')">🧾 Invoices</button>
+    <button type="button" class="admin-tab-btn" id="tabBtnUsers" onclick="switchAdminTab('users')" style="display:none;">👥 Users &amp; Workshops</button>
+    <a href="https://sapsoft14-lgtm.github.io/SAPPURCHASING/" target="_blank" rel="noopener" class="admin-tab-btn" style="text-decoration:none; display:inline-flex; align-items:center;">🛒 Purchasing Ledger</a>
+</div>
+
+<div class="dashboard-container" id="pipelineView">
     <div>
         <div class="card">
             <h2>📝 Job Registry</h2>
@@ -239,7 +545,11 @@
         <div class="card">
             <h2>🔄 Administration Modify Overrides</h2>
             <form id="overrideForm">
-                <div class="form-group"><label>Job #</label><input type="number" id="oJobNum" required=""></div>
+                <div class="job-selected-badge" id="overrideSelectedBadge">
+                    ✓ Loaded from Job Card #<span id="overrideSelectedBadgeNum"></span>
+                    <span onclick="clearOverrideSelection()" role="button" tabindex="0" aria-label="Clear selected job" style="cursor:pointer; font-weight:900; margin-left:2px;" title="Clear">✕</span>
+                </div>
+                <div class="form-group"><label>Job # <span style="font-weight:400; color:#94a3b8; text-transform:none;">— or click a job card below to auto-fill</span></label><input type="number" id="oJobNum" required=""></div>
                 <div class="row">
                     <div class="form-group"><label>Workshop Location</label><select id="oWorkshop"><option value="">Override Location</option><option value="SAP -  Shop 14">SAP -  Shop 14</option><option value="kalagedihen prj">kalagedihen prj</option><option value="Mr. Gayan - Kadawatha">Mr. Gayan - Kadawatha</option><option value="SAP - Shop 68">SAP - Shop 68</option><option value="SAP CCTV Shop Gampaha">SAP CCTV Shop Gampaha</option><option value="Smart Technology">Smart Technology</option><option value="Ishika - Udigampola">Ishika - Udigampola</option></select></div>
                     <div class="form-group"><label>Tech Assignment</label><select id="oTech"><option value="">Assign Person</option><option value="WM Nayanajijth">WM Nayanajijth</option><option value="Supun Samarasinghe">Supun Samarasinghe</option><option value="Isuru Lakshitha">Isuru Lakshitha</option><option value="Ayesh Harshana">Ayesh Harshana</option><option value="Dilka Dulakshana">Dilka Dulakshana</option><option value="Front Officer">Front Officer</option><option value="Chamith Sandeepa">Chamith Sandeepa</option><option value="Pradeep Kaushalya">Pradeep Kaushalya</option></select></div>
@@ -248,15 +558,44 @@
                     <label>Status State Matrix</label>
                     <select id="oStatus">
                         <option value="Pending">Pending</option>
+                        <option value="Pending for Quotation">Pending for Quotation</option>
                         <option value="Ongoing">Ongoing</option>
                         <option value="Warranty Pending">Warranty Pending</option>
+                        <option value="Customer Hold">Customer Hold</option>
                         <option value="Completed">Completed</option>
                         <option value="Cant Repair">Cant Repair</option>
                         <option value="Returned">Returned</option>
                         <option value="Warranty Claimed">Warranty Claimed</option>
                     </select>
                 </div>
-                <button type="submit" class="btn-orange">Execute Force Override</button>
+                <div class="row">
+                    <div class="form-group"><label>Repair Estimate Price <span style="font-weight:400; color:#94a3b8; text-transform:none;">— can be a range e.g. 3000 - 5000</span></label><input type="text" id="oEstimatePrice" placeholder="Leave blank to keep unchanged"></div>
+                    <div class="form-group"><label>Final Total Price</label><input type="number" id="oTotalPrice" placeholder="Leave blank to keep unchanged"></div>
+                </div>
+
+                <!-- ── Super Admin only: full job-detail edit fields ────────────── -->
+                <div id="oSuperAdminFields" style="display:none; border-top:1px dashed #cbd5e1; margin-top:6px; padding-top:10px;">
+                    <label style="display:block; margin-bottom:8px; color:#1e3a8a;">🛡️ Super Admin — Edit Job Card Details</label>
+                    <div class="row">
+                        <div class="form-group"><label>Customer Name</label><input type="text" id="oCustomerName" placeholder="Leave blank to keep unchanged"></div>
+                        <div class="form-group"><label>Telephone Number</label><input type="text" id="oMobile" placeholder="Leave blank to keep unchanged"></div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group"><label>Category <span style="font-weight:400; color:#94a3b8; text-transform:none;">— e.g. Laptop, CCTV</span></label><input type="text" id="oItemType" placeholder="Leave blank to keep unchanged"></div>
+                        <div class="form-group"><label>Model / Brand</label><input type="text" id="oModel" placeholder="Leave blank to keep unchanged"></div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group"><label>Serial Number</label><input type="text" id="oSerial" placeholder="Leave blank to keep unchanged"></div>
+                        <div class="form-group"><label>Fault Description</label><input type="text" id="oFault" placeholder="Leave blank to keep unchanged"></div>
+                    </div>
+                    <div class="form-group"><label>Handover Date &amp; Time</label><input type="datetime-local" id="oHandoverTime" step="1"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Admin Comment <span style="font-weight:400; color:#94a3b8;">— optional, saved to job history</span></label>
+                    <textarea id="oComment" rows="2" placeholder="Reason for this override / note for the record..."></textarea>
+                </div>
+                <button type="submit" id="executeOverrideBtn" class="btn-orange">Execute Force Override</button>
             </form>
         </div>
     </div>
@@ -265,24 +604,54 @@
         <div class="metrics-grid">
             <div class="metric-card" style="background:#1e3a8a;"><div class="metric-title">Total Active</div><div id="mTotal" class="metric-value">0</div></div>
             <div class="metric-card" style="background:#ea580c;"><div class="metric-title">Pending</div><div id="mPending" class="metric-value">0</div></div>
+            <div class="metric-card" style="background:#f59e0b;"><div class="metric-title">Pending for Quotation</div><div id="mPendingQuotation" class="metric-value">0</div></div>
             <div class="metric-card" style="background:#2563eb;"><div class="metric-title">Ongoing</div><div id="mOngoing" class="metric-value">0</div></div>
             <div class="metric-card" style="background:#6366f1;"><div class="metric-title">Warranty Pending</div><div id="mWarrantyPending" class="metric-value">0</div></div>
+            <div class="metric-card" style="background:#0891b2;"><div class="metric-title">Customer Hold</div><div id="mCustomerHold" class="metric-value">0</div></div>
             <div class="metric-card" style="background:#059669;"><div class="metric-title">Completed</div><div id="mCompleted" class="metric-value">0</div></div>
             <div class="metric-card" style="background:#ef476f;"><div class="metric-title">Can't Repair</div><div id="mCantRepair" class="metric-value">0</div></div>
             <div class="metric-card" style="background:#b91c1c;"><div class="metric-title">Returned</div><div id="mReturned" class="metric-value">0</div></div>
             <div class="metric-card" style="background:#7c3aed;"><div class="metric-title">Warranty Claimed</div><div id="mWarrantyClaimed" class="metric-value">0</div></div>
         </div>
 
-        <div class="controls-bar">
-            <input type="text" id="fJobNum" placeholder="Search Job #" oninput="renderPipelineTable()">
-            <input type="text" id="fPhoneNum" placeholder="Search Phone..." oninput="renderPipelineTable()">
-            <div style="position:relative;">
-                <input type="text" id="fCustomerName" placeholder="Search Customer Name..." oninput="renderPipelineTable(); triggerSuggestion('fCustomerName', this.value)" autocomplete="off" style="width:100%; box-sizing:border-box;">
-                <div class="suggest-dropdown" id="suggest-fCustomerName"></div>
+        <div class="collapsible-section" style="margin-bottom:20px;">
+            <div class="collapsible-header" onclick="toggleDashboardPanels()">
+                <span>📊 Jobs by Technician &amp; Oldest Jobs in Queue</span>
+                <span class="collapsible-chevron" id="dashboardPanelsChevron">▾</span>
             </div>
-            <div style="position:relative;">
-                <input type="text" id="fSerial" placeholder="Search Serial #..." oninput="renderPipelineTable(); triggerSuggestion('fSerial', this.value)" autocomplete="off" style="width:100%; box-sizing:border-box;">
-                <div class="suggest-dropdown" id="suggest-fSerial"></div>
+            <div class="dashboard-panels-row" id="dashboardPanelsRow">
+                <div class="card" style="margin-bottom:0;">
+                    <h2 style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                        <span id="distChartTitle">🏭 Jobs by Workshop <span style="font-size:11px; font-weight:400; color:#94a3b8; text-transform:none;">(reflects current filters)</span></span>
+                        <button type="button" id="distChartToggleBtn" onclick="event.stopPropagation(); toggleDistChartView()" title="Switch between Workshop and Technician view" style="flex-shrink:0; border:none; background:#eef2ff; color:#4338ca; font-size:11px; font-weight:700; padding:5px 10px; border-radius:20px; cursor:pointer; white-space:nowrap;">👨‍💻 View by Technician ⇄</button>
+                    </h2>
+                    <div class="dist-chart-viewport">
+                        <div class="dist-chart-slider" id="distChartSlider">
+                            <div class="dist-chart-pane" id="workshopChartBars"></div>
+                            <div class="dist-chart-pane" id="techChartBars"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-bottom:0;">
+                    <h2>⏳ Oldest Jobs in Queue <span style="font-size:11px; font-weight:400; color:#94a3b8; text-transform:none;">(last 5, oldest first)</span></h2>
+                    <div class="oldest-jobs-slideshow" id="oldestJobsSlideshow" onmouseenter="pauseOldestJobsAutoplay()" onmouseleave="resumeOldestJobsAutoplay()">
+                        <div class="oldest-slide-viewport" id="oldestSlideViewport"></div>
+                        <div class="oldest-slide-nav" id="oldestSlideNav" style="display:none;">
+                            <button type="button" onclick="stepOldestJobsSlide(-1)" aria-label="Previous oldest job">‹</button>
+                            <div class="oldest-slide-dots" id="oldestSlideDots"></div>
+                            <button type="button" onclick="stepOldestJobsSlide(1)" aria-label="Next oldest job">›</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls-bar">
+            <input type="text" id="fJobNum" placeholder="🔎 Search Job # (separate)" oninput="renderPipelineTable()">
+            <div style="position:relative; grid-column: span 2;">
+                <input type="text" id="fQuickSearch" placeholder="🔍 Search Phone, Customer, Model, Serial # or Fault..." oninput="renderPipelineTable(); triggerSuggestion('fQuickSearch', this.value)" autocomplete="off" style="width:100%; box-sizing:border-box;">
+                <div class="suggest-dropdown" id="suggest-fQuickSearch"></div>
             </div>
             <select id="fItemType" onchange="renderPipelineTable()">
                 <option value="ALL">All Categories</option>
@@ -292,13 +661,15 @@
                 <option value="CCTV Camera">CCTV Camera</option>
                 <option value="Other">Other</option>
             </select>
-            <select id="fWorkshop" onchange="renderPipelineTable()"><option value="ALL">All Workshops</option><option value="SAP -  Shop 14">SAP -  Shop 14</option><option value="kalagedihen prj">kalagedihen prj</option><option value="Mr. Gayan - Kadawatha">Mr. Gayan - Kadawatha</option><option value="SAP - Shop 68">SAP - Shop 68</option><option value="SAP CCTV Shop Gampaha">SAP CCTV Shop Gampaha</option><option value="Smart Technology">Smart Technology</option><option value="Ishika - Udigampola">Ishika - Udigampola</option></select>
-            <select id="fTech" onchange="renderPipelineTable()"><option value="ALL">All Technicians</option><option value="WM Nayanajijth">WM Nayanajijth</option><option value="Supun Samarasinghe">Supun Samarasinghe</option><option value="Isuru Lakshitha">Isuru Lakshitha</option><option value="Ayesh Harshana">Ayesh Harshana</option><option value="Dilka Dulakshana">Dilka Dulakshana</option><option value="Front Officer">Front Officer</option><option value="Chamith Sandeepa">Chamith Sandeepa</option><option value="Pradeep Kaushalya">Pradeep Kaushalya</option></select>
+            <select id="fWorkshop" onchange="renderPipelineTable()"><option value="ALL">All Workshops</option><option value="UNASSIGNED">🚫 Unassigned Workshop</option><option value="SAP -  Shop 14">SAP -  Shop 14</option><option value="kalagedihen prj">kalagedihen prj</option><option value="Mr. Gayan - Kadawatha">Mr. Gayan - Kadawatha</option><option value="SAP - Shop 68">SAP - Shop 68</option><option value="SAP CCTV Shop Gampaha">SAP CCTV Shop Gampaha</option><option value="Smart Technology">Smart Technology</option><option value="Ishika - Udigampola">Ishika - Udigampola</option></select>
+            <select id="fTech" onchange="renderPipelineTable()"><option value="ALL">All Technicians</option><option value="UNASSIGNED">🚫 Unassigned Technician</option><option value="WM Nayanajijth">WM Nayanajijth</option><option value="Supun Samarasinghe">Supun Samarasinghe</option><option value="Isuru Lakshitha">Isuru Lakshitha</option><option value="Ayesh Harshana">Ayesh Harshana</option><option value="Dilka Dulakshana">Dilka Dulakshana</option><option value="Front Officer">Front Officer</option><option value="Chamith Sandeepa">Chamith Sandeepa</option><option value="Pradeep Kaushalya">Pradeep Kaushalya</option></select>
             <select id="fStatus" onchange="renderPipelineTable()">
                 <option value="ALL">All Statuses</option>
                 <option value="Pending">Pending</option>
+                <option value="Pending for Quotation">Pending for Quotation</option>
                 <option value="Ongoing">Ongoing</option>
                 <option value="Warranty Pending">Warranty Pending</option>
+                <option value="Customer Hold">Customer Hold</option>
                 <option value="Completed">Completed</option>
                 <option value="Cant Repair">Cant Repair</option>
                 <option value="Returned">Returned</option>
@@ -309,16 +680,41 @@
                 <option value="SHOW">Show Handed Over Only</option>
                 <option value="ALL">Show All Combined</option>
             </select>
-            <button onclick="fetchLivePipelineData()" style="background:#64748b; color:white; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; width: 100%;">🔄 Sync</button>
+            <select id="fSortOrder" onchange="renderPipelineTable()" title="Sort order for the jobs queue below">
+                <option value="createdDesc">Sort: Newest Created First</option>
+                <option value="createdAsc">Sort: Oldest Created First</option>
+                <option value="updatedDesc">Sort: Recently Updated First</option>
+                <option value="updatedAsc">Sort: Least Recently Updated</option>
+                <option value="jobDesc">Sort: Job # (High → Low)</option>
+                <option value="jobAsc">Sort: Job # (Low → High)</option>
+                <option value="handoverDesc">Sort: Handover Date (Newest First)</option>
+                <option value="handoverAsc">Sort: Handover Date (Oldest First)</option>
+            </select>
+            <button id="syncPipelineBtn" onclick="fetchLivePipelineData()" aria-label="Sync pipeline data" style="background:#64748b; color:white; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; width: 100%; transition: opacity .15s;">🔄 Sync</button>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:flex-end; gap:14px; margin:-10px 0 16px; font-size:11px; color:#94a3b8;">
+            <span id="lastSyncedLabel">Not synced yet</span>
+            <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:700; text-transform:uppercase; letter-spacing:.02em;" title="Automatically re-sync the pipeline every 30 seconds">
+                <input type="checkbox" id="autoSyncToggle" onchange="toggleAutoSync(this.checked)" style="width:auto; margin:0;">
+                Auto-sync (30s)
+            </label>
         </div>
 
         <!-- Date Range Filter Bar -->
         <div class="date-filter-bar">
-            <label>📅 Date Range:</label>
+            <label>📅 Created:</label>
             <input type="date" id="fDateFrom" onchange="renderPipelineTable()" title="From date">
             <span style="font-size:13px; color:#94a3b8; font-weight:bold;">→</span>
             <input type="date" id="fDateTo" onchange="renderPipelineTable()" title="To date">
             <span id="dateActiveBadge" class="date-active-badge">📅 Date filter active</span>
+
+            <label style="margin-left:10px;">📦 Handed Over:</label>
+            <input type="date" id="fHandoverDateFrom" onchange="onHandoverDateFilterChange()" title="Handover date from">
+            <span style="font-size:13px; color:#94a3b8; font-weight:bold;">→</span>
+            <input type="date" id="fHandoverDateTo" onchange="onHandoverDateFilterChange()" title="Handover date to">
+            <span id="handoverDateActiveBadge" class="date-active-badge">📦 Handover date filter active</span>
+
             <button class="btn-reset-filters btn-report" onclick="generateFilteredReport()" title="Generate a printable report for the currently filtered results">📊 Generate Report</button>
             <button class="btn-reset-filters" onclick="resetAllFilters()" title="Clear all filters">✕ Reset Filters</button>
         </div>
@@ -333,16 +729,290 @@
     </div>
 </div>
 
+<div class="invoices-container" id="invoicesView" style="display:none;">
+    <div class="card">
+        <h2>🧾 Invoices</h2>
+        <div class="controls-bar" style="border-radius:8px; margin-bottom:0;">
+            <input type="text" id="ifSearch" placeholder="🔍 Search Invoice #, Job #, Customer or Mobile..." oninput="renderInvoicesTable()">
+            <select id="ifPaymentStatus" onchange="renderInvoicesTable()">
+                <option value="ALL">All Payment Statuses</option>
+                <option value="Paid">Paid</option>
+                <option value="Partial">Partial</option>
+                <option value="Unpaid">Unpaid</option>
+            </select>
+            <input type="date" id="ifDateFrom" onchange="renderInvoicesTable()" title="From date">
+            <input type="date" id="ifDateTo" onchange="renderInvoicesTable()" title="To date">
+            <button onclick="fetchInvoicesList()" style="background:#64748b; color:white; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; width:100%;">🔄 Sync</button>
+        </div>
+    </div>
+    <div class="table-responsive-wrapper">
+        <table class="pipeline-table">
+            <thead><tr><th>Invoice</th><th>Job / Customer</th><th>Amounts</th><th>Payment</th><th>Actions</th></tr></thead>
+            <tbody id="invoicesRowsContainer">
+                <tr><td colspan="5" style="padding:20px; text-align:center; color:#94a3b8;">Click Sync to load invoices…</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ── Users & Workshops (Super Admin only) ─────────────────────────────── -->
+<div class="invoices-container" id="usersView" style="display:none;">
+    <div class="card">
+        <h2>👤 Technicians / Users</h2>
+        <form id="userForm" style="margin-bottom:14px;">
+            <input type="hidden" id="uOriginalUsername" value="">
+            <div class="row">
+                <div class="form-group"><label>Username</label><input type="text" id="uUsername" required="" autocomplete="off"></div>
+                <div class="form-group"><label>Password <span id="uPasswordHint" style="font-weight:400; color:#94a3b8; text-transform:none;"></span></label><input type="text" id="uPassword" autocomplete="off"></div>
+            </div>
+            <div class="row">
+                <div class="form-group"><label>Technician / Display Name</label><input type="text" id="uTechName" required="" autocomplete="off"></div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <select id="uRole">
+                        <option value="">Technician (default)</option>
+                        <option value="Super Admin">Super Admin</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" id="userFormSubmitBtn" class="btn-blue">💾 Save User</button>
+            <button type="button" id="userFormCancelBtn" class="btn-reset-filters" style="display:none;" onclick="resetUserForm()">✕ Cancel Edit</button>
+        </form>
+        <div class="table-responsive-wrapper">
+            <table class="pipeline-table">
+                <thead><tr><th>Username</th><th>Technician Name</th><th>Role</th><th>Actions</th></tr></thead>
+                <tbody id="usersRowsContainer">
+                    <tr><td colspan="4" style="padding:20px; text-align:center; color:#94a3b8;">Loading…</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🏭 Workshops</h2>
+        <form id="workshopForm" style="margin-bottom:14px;">
+            <input type="hidden" id="wOriginalName" value="">
+            <div class="row">
+                <div class="form-group"><label>Workshop Name</label><input type="text" id="wName" required="" autocomplete="off"></div>
+            </div>
+            <button type="submit" id="workshopFormSubmitBtn" class="btn-blue">💾 Save Workshop</button>
+            <button type="button" id="workshopFormCancelBtn" class="btn-reset-filters" style="display:none;" onclick="resetWorkshopForm()">✕ Cancel Edit</button>
+        </form>
+        <div class="table-responsive-wrapper">
+            <table class="pipeline-table">
+                <thead><tr><th>Workshop Name</th><th>Actions</th></tr></thead>
+                <tbody id="workshopsRowsContainer">
+                    <tr><td colspan="2" style="padding:20px; text-align:center; color:#94a3b8;">Loading…</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
 <div id="adminLightbox" class="lightbox-modal" onclick="closeAdminLightbox()">
     <span class="lightbox-close">×</span>
     <img class="lightbox-content" id="adminLightboxTargetImg">
 </div>
 
+<!-- ── Invoice Editor Modal ─────────────────────────────────────────────── -->
+<div class="invoice-modal-overlay" id="invoiceModalOverlay">
+    <div class="invoice-modal-box">
+        <div class="invoice-modal-header">
+            <h2 id="invoiceModalTitle">🧾 Invoice — Job #<span id="invJobNumLabel"></span></h2>
+            <span class="invoice-close-x" onclick="closeInvoiceModal()">×</span>
+        </div>
+        <div style="font-size:12px; color:#64748b; margin-bottom:10px;">
+            <span id="invCustomerLabel"></span> &nbsp;|&nbsp; <span id="invMobileLabel"></span> &nbsp;|&nbsp; <span id="invItemLabel"></span>
+        </div>
+
+        <table class="invoice-line-table">
+            <thead><tr><th style="width:24%;">Description</th><th style="width:12%;">Price</th><th style="width:12%;">Discount</th><th style="width:10%;">Dis/Price</th><th style="width:8%;">Qty</th><th style="width:13%;">Amount</th><th style="width:15%;">Warranty</th><th></th></tr></thead>
+            <tbody id="invoiceLineItemsBody"></tbody>
+        </table>
+        <button type="button" class="btn-add-line" onclick="addInvoiceLineItem()">+ Add Item</button>
+
+        <div class="row" style="margin-top:14px;">
+            <div class="form-group">
+                <label>Warranty Period</label>
+                <select id="invWarrantyPeriod" onchange="recalcInvoiceTotals()">
+                    <option value="">No Warranty</option>
+                    <option value="14 Days">14 Days</option>
+					<option value="03 Months">03 Months</option>
+					<option value="06 Months">06 Months</option>
+                    <option value="01 Year">01 Year</option>
+                    <option value="02 Years">02 Years</option>
+                    <option value="03 Years">03 Years</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Warranty Covers</label>
+                <input type="text" id="invWarrantyNote" placeholder="e.g. Full Service &amp; Repair">
+            </div>
+            <div class="form-group">
+                <label>Warranty S/No</label>
+                <input type="text" id="invWarrantySerial" placeholder="Serial / IMEI number">
+            </div>
+        </div>
+
+        <div class="invoice-totals-box">
+            <div class="invoice-totals-row grand-total"><span>Total</span><span id="invTotalOut">Rs. 0.00</span></div>
+            <div class="invoice-totals-row"><span id="invPaidLabelOut">Cash</span><span id="invAmountPaidOut">Rs. 0.00</span></div>
+            <div class="invoice-totals-row"><span>Balance</span><span id="invBalanceOut">Rs. 0.00</span></div>
+        </div>
+
+        <div class="row" style="margin-top:14px;">
+            <div class="form-group">
+                <label>Amount Paid</label>
+                <input type="number" id="invAmountPaid" value="0" min="0" oninput="recalcInvoiceTotals()">
+            </div>
+            <div class="form-group">
+                <label>Payment Method</label>
+                <select id="invPaymentMethod" onchange="recalcInvoiceTotals()">
+                    <option value="Cash">Cash</option>
+                    <option value="Card">Card</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="Online">Online</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Payment Status</label>
+                <div id="invPaymentStatusOut" style="padding-top:8px; font-weight:800;">—</div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Notes</label>
+            <textarea id="invNotes" rows="2" placeholder="Optional notes for this invoice..."></textarea>
+        </div>
+
+        <div class="switch-container" style="margin-top:12px;">
+            <label class="switch">
+                <input type="checkbox" id="invAutoHandoverToggle" checked>
+                <span class="slider"></span>
+            </label>
+            <span>📦 Auto-mark as Handed Over to Customer when this invoice is saved</span>
+        </div>
+
+        <div class="row" style="margin-top:8px;">
+            <button type="button" class="btn-blue" id="invSaveBtn" onclick="saveInvoiceSubmit(false)">💾 Save Invoice</button>
+            <button type="button" class="btn-orange" id="invSavePrintBtn" onclick="saveInvoiceSubmit(true)">💾🖨️ Save &amp; Print</button>
+        </div>
+    </div>
+</div>
+
 <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzNLvwE7Qn6i89GOzBHcFt0Xz7J0nLouU4E6fIpVl5HWg7ETj79EceKiLUHAtd7UDiH/exec"; 
+    const WEB_APP_URL = "http://192.168.1.3:3001"; 
+
+    // ── Toast notifications ─────────────────────────────────────────────────
+    // Lightweight, non-blocking replacement for alert(). type: 'success' | 'error' | 'info'
+    const TOAST_ICONS = { success: '✅', error: '⚠️', info: 'ℹ️' };
+    function showToast(message, type = 'info', durationMs = 4200) {
+        const stack = document.getElementById('toastStack');
+        if (!stack) { alert(message); return; } // fallback safety net
+        const el = document.createElement('div');
+        el.className = `toast-item toast-${type}`;
+        el.innerHTML = `<span class="toast-icon">${TOAST_ICONS[type] || TOAST_ICONS.info}</span><span class="toast-msg"></span><span class="toast-close" title="Dismiss">✕</span>`;
+        el.querySelector('.toast-msg').innerText = message; // textContent to avoid HTML injection
+        const remove = () => {
+            el.classList.add('toast-leaving');
+            setTimeout(() => el.remove(), 200);
+        };
+        el.querySelector('.toast-close').onclick = remove;
+        const timer = setTimeout(remove, durationMs);
+        el.addEventListener('mouseenter', () => clearTimeout(timer));
+        stack.appendChild(el);
+    }
+
+    // ── Dark Mode ────────────────────────────────────────────────────────────
+    const DARK_MODE_KEY = 'sap_dark_mode';
+    function applyDarkModePreference() {
+        const isDark = localStorage.getItem(DARK_MODE_KEY) === '1';
+        document.body.classList.toggle('dark-mode', isDark);
+        const t1 = document.getElementById('darkModeToggle'); if (t1) t1.checked = isDark;
+        const t2 = document.getElementById('darkModeToggleLogin'); if (t2) t2.checked = isDark;
+    }
+    function toggleDarkMode(isChecked) {
+        document.body.classList.toggle('dark-mode', isChecked);
+        localStorage.setItem(DARK_MODE_KEY, isChecked ? '1' : '0');
+        // Keep the login-screen switch and the in-app switch in sync with each other
+        const t1 = document.getElementById('darkModeToggle'); if (t1) t1.checked = isChecked;
+        const t2 = document.getElementById('darkModeToggleLogin'); if (t2) t2.checked = isChecked;
+    }
+    document.addEventListener('DOMContentLoaded', applyDarkModePreference);
+    document.addEventListener('DOMContentLoaded', applyAutoSyncPreference);
+    // ─────────────────────────────────────────────────────────────────────────
+
     let jobsCacheArray = []; let openAdminHistoryTracker = null;
+    let adminProfilePicsCache = {}; // NEW: operator name -> profile pic URL, for the Facebook-style history feed
+    let currentUsername = ''; let currentUserRole = ''; let isCurrentUserSuperAdmin = false;
+    let currentProfilePicUrlA = ''; let selectedProfilePicBase64A = null; // NEW v11.10
     let currentFilteredJobs = []; // tracks whatever is currently visible after filters, used by report generator
+    let selectedOverrideJobNum = null; // tracks which job card is currently selected for the Modify Overrides panel
     const AUTH_SESSION_KEY = 'sap_admin_session';
+
+    // ── Resilient date parsing (fixes inconsistent handoverTime / informedLastDate formats) ──
+    // Some jobs' handoverTime / informedLastDate cells were written as a plain
+    // "M/D/YYYY, h:mm:ss AM/PM" style string, but Google Sheets auto-detects
+    // date-looking text and silently converts the cell into a real Date value.
+    // Once that happens, the backend's JSON response serializes it as a raw
+    // ISO timestamp (e.g. "2026-07-26T10:26:19.000Z") instead of the original
+    // friendly string — which is why some jobs show a clean date and others
+    // show the ugly ISO string, and why date-range filtering could silently
+    // miss jobs stored in the other format. parseAnyDate() understands both
+    // shapes so filtering/sorting is consistent regardless of which one a
+    // given cell happens to be in, and formatFriendlyDate() re-renders both
+    // shapes the same way for display.
+    function parseAnyDate(raw) {
+        if (!raw) return null;
+        if (raw instanceof Date) return isNaN(raw.getTime()) ? null : raw;
+        const str = raw.toString().trim();
+        if (!str) return null;
+
+        // Handles ISO 8601 ("2026-07-26T10:26:19.000Z") reliably across browsers,
+        // and also happens to catch most other unambiguous formats.
+        let d = new Date(str);
+        if (!isNaN(d.getTime())) return d;
+
+        // Fallback: Apps Script's default toLocaleString() shape,
+        // "M/D/YYYY, h:mm:ss AM/PM" — not reliably parsed by `new Date()`
+        // on every browser (notably Safari/iOS), so parse it manually.
+        const m = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4}),?\s+(\d{1,2}):(\d{2}):(\d{2})\s*(AM|PM)?$/i);
+        if (m) {
+            const mo = parseInt(m[1], 10), da = parseInt(m[2], 10), yr = parseInt(m[3], 10);
+            let hh = parseInt(m[4], 10);
+            const mi = parseInt(m[5], 10), ss = parseInt(m[6], 10), ap = m[7] ? m[7].toUpperCase() : null;
+            if (ap === 'PM' && hh !== 12) hh += 12;
+            if (ap === 'AM' && hh === 12) hh = 0;
+            d = new Date(yr, mo - 1, da, hh, mi, ss);
+            if (!isNaN(d.getTime())) return d;
+        }
+
+        // Fallback: the backend's "yyyy-MM-dd hh:mm a" / new canonical
+        // "yyyy-MM-dd HH:mm:ss" formats used for handoverTime and the
+        // customer-informed timestamp, e.g. "2026-07-26 03:45 PM" or
+        // "2026-07-26 15:56:19".
+        const m2 = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?$/i);
+        if (m2) {
+            const yr = parseInt(m2[1], 10), mo = parseInt(m2[2], 10), da = parseInt(m2[3], 10);
+            let hh = parseInt(m2[4], 10);
+            const mi = parseInt(m2[5], 10);
+            const ss2 = m2[6] ? parseInt(m2[6], 10) : 0;
+            const ap = m2[7] ? m2[7].toUpperCase() : null;
+            if (ap === 'PM' && hh !== 12) hh += 12;
+            if (ap === 'AM' && hh === 12) hh = 0;
+            d = new Date(yr, mo - 1, da, hh, mi, ss2);
+            if (!isNaN(d.getTime())) return d;
+        }
+        return null;
+    }
+
+    // Re-renders any recognized date shape as one consistent, readable format
+    // for on-screen labels (handover time, customer-informed time, etc.).
+    function formatFriendlyDate(raw) {
+        const d = parseAnyDate(raw);
+        if (!d) return raw ? raw.toString() : '';
+        return d.toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
+    }
 
     // ── Job Card Print Configuration ───────────────────────────────────────
     // Edit these company details freely — they appear on every printed job card.
@@ -360,6 +1030,24 @@
     };
 
     let lastRegisteredJob = null; // holds data for the most recently registered ticket, used for printing
+
+    // ── Customer Status Portal (QR on Job Card) ─────────────────────────────
+    // Point this at wherever Customer_Status.html is hosted (e.g. GitHub
+    // Pages, or another Apps Script Web App deployment). The QR code printed
+    // on every job card links here with the job's mobile + job number baked
+    // in, so scanning it drops the customer straight into their job timeline
+    // with no typing required.
+    const CUSTOMER_PORTAL_URL = "https://sapsoft14-lgtm.github.io/CustomerPortal/";
+    // ─────────────────────────────────────────────────────────────────────────
+
+    // ── Company Logo (Job Card + Invoice header) ────────────────────────────
+    // Point this at your logo image once it's uploaded to GitHub. Two ways to host it:
+    //   1) GitHub Pages (same site as CustomerPortal above), e.g.:
+    //        https://sapsoft14-lgtm.github.io/CustomerPortal/logo.png
+    //   2) Raw GitHub URL (works even without Pages enabled), e.g.:
+    //        https://raw.githubusercontent.com/<user>/<repo>/main/logo.png
+    // Leave as "" to fall back to the plain "SAP COMPUTERS" text logo.
+    const LOGO_URL = "logo.png";
     // ─────────────────────────────────────────────────────────────────────────
 
     // ── Repair Estimate Range Helpers ───────────────────────────────────
@@ -371,7 +1059,21 @@
         if (max) return max;
         return '';
     }
-
+function createJitteredPoller(fn, baseMs, jitterMs) {
+    var timeoutId = null;
+    var stopped = false;
+    function scheduleNext() {
+        if (stopped) return;
+        var delay = baseMs + (Math.random() * 2 - 1) * jitterMs;
+        timeoutId = setTimeout(function () {
+            if (stopped) return;
+            fn();
+            scheduleNext();
+        }, Math.max(2000, delay));
+    }
+    scheduleNext();
+    return { stop: function () { stopped = true; if (timeoutId) clearTimeout(timeoutId); } };
+}
     function syncEstimateRangeHint() {
         const hint = document.getElementById('estimateRangeHint');
         const str = getEstimatePriceRangeString();
@@ -396,7 +1098,7 @@
         fetch(`${WEB_APP_URL}?action=getWorkshopsList`).then(res => res.json()).then(data => {
             if(data.success) {
                 const regWork = document.getElementById('workshop'); const ovrWork = document.getElementById('oWorkshop'); const filWork = document.getElementById('fWorkshop');
-                regWork.innerHTML = '<option value="">Select Workshop Location</option>'; ovrWork.innerHTML = '<option value="">Override Location</option>'; filWork.innerHTML = '<option value="ALL">All Workshops</option>';
+                regWork.innerHTML = '<option value="">Select Workshop Location</option>'; ovrWork.innerHTML = '<option value="">Override Location</option>'; filWork.innerHTML = '<option value="ALL">All Workshops</option><option value="UNASSIGNED">🚫 Unassigned Workshop</option>';
                 data.workshops.forEach(wName => { const opt = `<option value="${wName}">${wName}</option>`; regWork.innerHTML += opt; ovrWork.innerHTML += opt; filWork.innerHTML += opt; });
             }
         });
@@ -404,20 +1106,73 @@
         fetch(`${WEB_APP_URL}?action=getTechniciansList`).then(res => res.json()).then(data => {
             if(data.success) {
                 const regTech = document.getElementById('tech'); const ovrTech = document.getElementById('oTech'); const filTech = document.getElementById('fTech');
-                regTech.innerHTML = '<option value="">Select Person</option>'; ovrTech.innerHTML = '<option value="">Assign Person</option>'; filTech.innerHTML = '<option value="ALL">All Technicians</option>';
+                regTech.innerHTML = '<option value="">Select Person</option>'; ovrTech.innerHTML = '<option value="">Assign Person</option>'; filTech.innerHTML = '<option value="ALL">All Technicians</option><option value="UNASSIGNED">🚫 Unassigned Technician</option>';
                 data.technicians.forEach(name => { const opt = `<option value="${name}">${name}</option>`; regTech.innerHTML += opt; ovrTech.innerHTML += opt; filTech.innerHTML += opt; });
             }
         });
     }
 
     function fetchLivePipelineData() {
-        fetch(`${WEB_APP_URL}?action=getAdminPipeline`).then(res => res.json()).then(data => {
+        // ── Show "syncing" animation on the Sync button while data loads ──
+        const syncBtn = document.getElementById('syncPipelineBtn');
+        let syncBtnOriginalHtml = null;
+        if (syncBtn) {
+            syncBtnOriginalHtml = syncBtn.innerHTML;
+            syncBtn.disabled = true;
+            syncBtn.style.opacity = '0.75';
+            syncBtn.style.cursor = 'not-allowed';
+            syncBtn.innerHTML = '<span class="btn-spinner"></span>Syncing...';
+        }
+        // ────────────────────────────────────────────────────────────────
+
+        return fetch(`${WEB_APP_URL}?action=getAdminPipeline`).then(res => res.json()).then(data => {
             if(data.success) {
                 jobsCacheArray = data.jobs;
                 renderPipelineTable();
                 updateNextJobPreview();
+                updateLastSyncedLabel();
+            } else {
+                showToast('Sync failed: ' + (data.error || 'Unknown error.'), 'error');
             }
+        }).catch(() => {
+            showToast('Network error while syncing pipeline data.', 'error');
+        }).finally(() => {
+            if (syncBtn) { syncBtn.disabled = false; syncBtn.style.opacity = ''; syncBtn.style.cursor = 'pointer'; syncBtn.innerHTML = syncBtnOriginalHtml; }
         });
+    }
+
+    // ── "Last synced" label ─────────────────────────────────────────────────
+    function updateLastSyncedLabel() {
+        const label = document.getElementById('lastSyncedLabel');
+        if (!label) return;
+        const now = new Date();
+        label.innerText = 'Last synced ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    // ── Auto-sync toggle ────────────────────────────────────────────────────
+    const AUTO_SYNC_KEY = 'sap_auto_sync';
+    const AUTO_SYNC_INTERVAL_MS = 30000;
+    let autoSyncTimer = null;
+
+    function toggleAutoSync(checked) {
+        localStorage.setItem(AUTO_SYNC_KEY, checked ? '1' : '0');
+        if (checked) {
+            if (autoSyncTimer) clearInterval(autoSyncTimer);
+            autoSyncTimer = setInterval(() => {
+                // Skip background syncs while the tab isn't visible to save requests.
+                if (document.visibilityState === 'visible') fetchLivePipelineData();
+            }, AUTO_SYNC_INTERVAL_MS);
+        } else if (autoSyncTimer) {
+            clearInterval(autoSyncTimer);
+            autoSyncTimer = null;
+        }
+    }
+
+    function applyAutoSyncPreference() {
+        const toggle = document.getElementById('autoSyncToggle');
+        const isOn = localStorage.getItem(AUTO_SYNC_KEY) === '1';
+        if (toggle) toggle.checked = isOn;
+        toggleAutoSync(isOn);
     }
 
     function updateNextJobPreview() {
@@ -433,7 +1188,7 @@
 
     // Dynamic state counter updates inside view runtime matrices
     function calculateFilteredCounters(filteredJobs) {
-        const stats = { total: 0, Pending: 0, Ongoing: 0, WarrantyPending: 0, Completed: 0, CantRepair: 0, Returned: 0, WarrantyClaimed: 0 };
+        const stats = { total: 0, Pending: 0, PendingforQuotation: 0, Ongoing: 0, WarrantyPending: 0, CustomerHold: 0, Completed: 0, CantRepair: 0, Returned: 0, WarrantyClaimed: 0 };
         
         filteredJobs.forEach(job => {
             stats.total++;
@@ -443,45 +1198,261 @@
         
         document.getElementById('mTotal').innerText = stats.total;
         document.getElementById('mPending').innerText = stats.Pending;
+        document.getElementById('mPendingQuotation').innerText = stats.PendingforQuotation;
         document.getElementById('mOngoing').innerText = stats.Ongoing;
         document.getElementById('mWarrantyPending').innerText = stats.WarrantyPending;
+        document.getElementById('mCustomerHold').innerText = stats.CustomerHold;
         document.getElementById('mCompleted').innerText = stats.Completed;
         document.getElementById('mCantRepair').innerText = stats.CantRepair;
         document.getElementById('mReturned').innerText = stats.Returned;
         document.getElementById('mWarrantyClaimed').innerText = stats.WarrantyClaimed;
     }
 
+    // Collapses/expands the "Jobs by Technician & Oldest Jobs in Queue" panel
+    // row so it can be tucked away to save screen space.
+    function toggleDashboardPanels() {
+        const section = document.querySelector('.collapsible-section');
+        if (section) section.classList.toggle('collapsed');
+    }
+
+    // Toggles the sliding "Jobs by Workshop" / "Jobs by Technician" distribution
+    // card between its two panes and swaps the header title + button label.
+    let distChartShowingTech = false;
+    function toggleDistChartView() {
+        distChartShowingTech = !distChartShowingTech;
+        const slider = document.getElementById('distChartSlider');
+        const title = document.getElementById('distChartTitle');
+        const btn = document.getElementById('distChartToggleBtn');
+        if (!slider || !title || !btn) return;
+
+        slider.classList.toggle('showing-tech', distChartShowingTech);
+        if (distChartShowingTech) {
+            title.innerHTML = '👨‍💻 Jobs by Technician <span style="font-size:11px; font-weight:400; color:#94a3b8; text-transform:none;">(reflects current filters)</span>';
+            btn.innerHTML = '🏭 View by Workshop ⇄';
+        } else {
+            title.innerHTML = '🏭 Jobs by Workshop <span style="font-size:11px; font-weight:400; color:#94a3b8; text-transform:none;">(reflects current filters)</span>';
+            btn.innerHTML = '👨‍💻 View by Technician ⇄';
+        }
+    }
+
+    // Small "Jobs by Workshop" bar chart — counts the currently filtered jobs by
+    // workshop location, grouping any job with no workshop set under "Unassigned".
+    function renderWorkshopChart(filteredJobs) {
+        const container = document.getElementById('workshopChartBars');
+        if (!container) return;
+
+        const counts = {};
+        filteredJobs.forEach(job => {
+            const key = (job.workshop && job.workshop.trim()) ? job.workshop.trim() : 'Unassigned';
+            counts[key] = (counts[key] || 0) + 1;
+        });
+
+        const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        if (entries.length === 0) {
+            container.innerHTML = '<div style="font-size:12px; color:#94a3b8; text-align:center; padding:6px 0;">No jobs match the current filters.</div>';
+            return;
+        }
+
+        const maxCount = Math.max(...entries.map(e => e[1]));
+        container.innerHTML = entries.map(([name, count]) => {
+            const pct = maxCount > 0 ? Math.round((count / maxCount) * 100) : 0;
+            const barColor = name === 'Unassigned' ? '#ea580c' : '#2563eb';
+            const safeName = name.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return `<div class="wschart-row">
+                <span class="wschart-label" title="${safeName}">${safeName}</span>
+                <div class="wschart-track"><div class="wschart-fill" style="width:${pct}%; background:${barColor};"></div></div>
+                <span class="wschart-value">${count}</span>
+            </div>`;
+        }).join('');
+    }
+
+    // Small "Jobs by Technician" bar chart — counts the currently filtered jobs
+    // by assigned technician, grouping any job with no tech set under "Unassigned".
+    function renderTechChart(filteredJobs) {
+        const container = document.getElementById('techChartBars');
+        if (!container) return;
+
+        const counts = {};
+        filteredJobs.forEach(job => {
+            const key = (job.tech && job.tech.trim()) ? job.tech.trim() : 'Unassigned';
+            counts[key] = (counts[key] || 0) + 1;
+        });
+
+        const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        if (entries.length === 0) {
+            container.innerHTML = '<div style="font-size:12px; color:#94a3b8; text-align:center; padding:6px 0;">No jobs match the current filters.</div>';
+            return;
+        }
+
+        const maxCount = Math.max(...entries.map(e => e[1]));
+        container.innerHTML = entries.map(([name, count]) => {
+            const pct = maxCount > 0 ? Math.round((count / maxCount) * 100) : 0;
+            const barColor = name === 'Unassigned' ? '#ea580c' : '#059669';
+            const safeName = name.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return `<div class="wschart-row">
+                <span class="wschart-label" title="${safeName}">${safeName}</span>
+                <div class="wschart-track"><div class="wschart-fill" style="width:${pct}%; background:${barColor};"></div></div>
+                <span class="wschart-value">${count}</span>
+            </div>`;
+        }).join('');
+    }
+
+    // ── "Oldest Jobs in Queue" slideshow (NEW) ──────────────────────────────
+    // Takes the same filtered job list as the workshop chart, sorts by
+    // createdTime ascending (oldest first), keeps only the oldest 5, and
+    // cycles through their details one at a time — showing how many days
+    // have elapsed since each job was entered.
+    let oldestJobsSlideData = [];
+    let oldestJobsSlideIndex = 0;
+    let oldestJobsAutoplayTimer = null;
+    let oldestJobsAutoplayPaused = false;
+
+    function ageBadgeColor(days) {
+        if (days >= 14) return '#b91c1c';   // long-overdue: red
+        if (days >= 7)  return '#ea580c';   // aging: orange
+        if (days >= 3)  return '#f59e0b';   // watch: amber
+        return '#059669';                    // fresh: green
+    }
+
+    function renderOldestJobsSlideshow(filteredJobs) {
+        const viewport = document.getElementById('oldestSlideViewport');
+        const nav = document.getElementById('oldestSlideNav');
+        const dotsWrap = document.getElementById('oldestSlideDots');
+        if (!viewport) return;
+
+        const now = Date.now();
+        const withDates = filteredJobs
+            .map(job => { const d = parseAnyDate(job.createdTime); return { job, ts: d ? d.getTime() : NaN }; })
+            .filter(x => !isNaN(x.ts));
+
+        withDates.sort((a, b) => a.ts - b.ts); // oldest first
+        oldestJobsSlideData = withDates.slice(0, 5).map(x => {
+            const days = Math.max(0, Math.floor((now - x.ts) / 86400000));
+            return { job: x.job, days };
+        });
+
+        if (oldestJobsSlideData.length === 0) {
+            viewport.innerHTML = '<div class="oldest-slide-empty">No jobs match the current filters.</div>';
+            nav.style.display = 'none';
+            clearOldestJobsAutoplay();
+            return;
+        }
+
+        if (oldestJobsSlideIndex >= oldestJobsSlideData.length) oldestJobsSlideIndex = 0;
+
+        viewport.innerHTML = oldestJobsSlideData.map((entry, i) => {
+            const { job, days } = entry;
+            const ageLabel = days === 0 ? 'Entered today' : (days === 1 ? '1 day ago' : `${days} days ago`);
+            return `<div class="oldest-slide ${i === oldestJobsSlideIndex ? 'active' : ''}" data-slide="${i}">
+                <div class="oldest-slide-top">
+                    <span class="oldest-slide-jobnum">#${job.jobNum}</span>
+                    <span class="oldest-slide-age" style="background:${ageBadgeColor(days)};">⏱️ ${ageLabel}</span>
+                </div>
+                <div class="oldest-slide-row"><strong>${job.itemType || 'Item'}</strong> — ${job.customer || 'Unknown Customer'}</div>
+                <div class="oldest-slide-row">🖥️ Model: ${job.model || 'N/A'}</div>
+                <div class="oldest-slide-row">⚠️ Fault: ${job.fault || 'Not Specified'}</div>
+                <div class="oldest-slide-row">🏭 ${job.workshop || 'Unassigned'} &nbsp;|&nbsp; 👨‍💻 ${job.tech || 'Unassigned'}</div>
+                <div class="oldest-slide-row"><span class="status-tag status-${(job.status || '').replace(/\s+/g, '')}">${job.status || ''}</span></div>
+                <div class="oldest-slide-row" style="color:#94a3b8; font-size:11px;">📅 Entered: ${job.createdTime}</div>
+            </div>`;
+        }).join('');
+
+        if (oldestJobsSlideData.length > 1) {
+            nav.style.display = 'flex';
+            dotsWrap.innerHTML = oldestJobsSlideData.map((_, i) =>
+                `<span class="oldest-slide-dot ${i === oldestJobsSlideIndex ? 'active' : ''}" onclick="goToOldestJobsSlide(${i})"></span>`
+            ).join('');
+            startOldestJobsAutoplay();
+        } else {
+            nav.style.display = 'none';
+            clearOldestJobsAutoplay();
+        }
+    }
+
+    function showOldestJobsSlide(index) {
+        oldestJobsSlideIndex = index;
+        document.querySelectorAll('#oldestSlideViewport .oldest-slide').forEach((el, i) => {
+            el.classList.toggle('active', i === index);
+        });
+        document.querySelectorAll('#oldestSlideDots .oldest-slide-dot').forEach((el, i) => {
+            el.classList.toggle('active', i === index);
+        });
+    }
+
+    function stepOldestJobsSlide(delta) {
+        if (oldestJobsSlideData.length === 0) return;
+        const next = (oldestJobsSlideIndex + delta + oldestJobsSlideData.length) % oldestJobsSlideData.length;
+        showOldestJobsSlide(next);
+    }
+
+    function goToOldestJobsSlide(index) {
+        showOldestJobsSlide(index);
+    }
+
+    function startOldestJobsAutoplay() {
+        clearOldestJobsAutoplay();
+        oldestJobsAutoplayTimer = setInterval(() => {
+            if (!oldestJobsAutoplayPaused) stepOldestJobsSlide(1);
+        }, 4500);
+    }
+
+    function clearOldestJobsAutoplay() {
+        if (oldestJobsAutoplayTimer) { clearInterval(oldestJobsAutoplayTimer); oldestJobsAutoplayTimer = null; }
+    }
+
+    function pauseOldestJobsAutoplay() { oldestJobsAutoplayPaused = true; }
+    function resumeOldestJobsAutoplay() { oldestJobsAutoplayPaused = false; }
+    // ─────────────────────────────────────────────────────────────────────────
+
     function resetAllFilters() {
         document.getElementById('fJobNum').value = '';
-        document.getElementById('fPhoneNum').value = '';
-        document.getElementById('fCustomerName').value = '';
-        document.getElementById('fSerial').value = '';
+        document.getElementById('fQuickSearch').value = '';
         document.getElementById('fItemType').value = 'ALL';
         document.getElementById('fWorkshop').value = 'ALL';
         document.getElementById('fTech').value = 'ALL';
         document.getElementById('fStatus').value = 'ALL';
         document.getElementById('fHandoverView').value = 'HIDE';
+        document.getElementById('fSortOrder').value = 'createdDesc';
         document.getElementById('fDateFrom').value = '';
         document.getElementById('fDateTo').value = '';
+        document.getElementById('fHandoverDateFrom').value = '';
+        document.getElementById('fHandoverDateTo').value = '';
+        renderPipelineTable();
+    }
+
+    // A handover-date filter only makes sense against handed-over jobs, so if
+    // someone sets one while "Hide Handed Over" is still selected, flip the
+    // handover view to "Show All Combined" automatically instead of silently
+    // returning zero results.
+    function onHandoverDateFilterChange() {
+        const hFrom = document.getElementById('fHandoverDateFrom').value;
+        const hTo = document.getElementById('fHandoverDateTo').value;
+        const handoverViewSelect = document.getElementById('fHandoverView');
+        if ((hFrom || hTo) && handoverViewSelect.value === 'HIDE') {
+            handoverViewSelect.value = 'ALL';
+        }
         renderPipelineTable();
     }
 
     function renderPipelineTable() {
         const sJob = document.getElementById('fJobNum').value.trim();
-        const sPhone = document.getElementById('fPhoneNum').value.trim();
-        const sCustomer = document.getElementById('fCustomerName').value.trim().toLowerCase();
-        const sSerial = document.getElementById('fSerial').value.trim().toLowerCase();
+        const sQuick = document.getElementById('fQuickSearch').value.trim().toLowerCase();
         const sItemType = document.getElementById('fItemType').value;
         const sWork = document.getElementById('fWorkshop').value; 
         const sTech = document.getElementById('fTech').value; 
         const sStat = document.getElementById('fStatus').value;
         const sHandover = document.getElementById('fHandoverView').value;
+        const sSort = document.getElementById('fSortOrder').value;
         const sDateFrom = document.getElementById('fDateFrom').value;
         const sDateTo = document.getElementById('fDateTo').value;
+        const sHandoverDateFrom = document.getElementById('fHandoverDateFrom').value;
+        const sHandoverDateTo = document.getElementById('fHandoverDateTo').value;
 
-        // Update date active badge
+        // Update date active badges
         const dateBadge = document.getElementById('dateActiveBadge');
         dateBadge.style.display = (sDateFrom || sDateTo) ? 'inline-block' : 'none';
+        const handoverDateBadge = document.getElementById('handoverDateActiveBadge');
+        handoverDateBadge.style.display = (sHandoverDateFrom || sHandoverDateTo) ? 'inline-block' : 'none';
         
         const container = document.getElementById('pipelineRowsContainer'); 
         container.innerHTML = "";
@@ -489,39 +1460,117 @@
         // Parse date range boundaries (end of day for "to" date)
         const fromMs = sDateFrom ? new Date(sDateFrom).getTime() : null;
         const toMs   = sDateTo   ? new Date(sDateTo + 'T23:59:59').getTime() : null;
+        const hFromMs = sHandoverDateFrom ? new Date(sHandoverDateFrom).getTime() : null;
+        const hToMs   = sHandoverDateTo   ? new Date(sHandoverDateTo + 'T23:59:59').getTime() : null;
+        const wantsHandoverDateFilter = (hFromMs !== null || hToMs !== null);
 
         // Track only jobs that clear all active matching filters
         let matchingJobsList = [];
 
         jobsCacheArray.forEach(job => {
             if(sJob && !job.jobNum.toString().includes(sJob)) return;
-            if(sPhone && job.mobile && !job.mobile.toString().includes(sPhone)) return;
-            if(sCustomer && !(job.customer || '').toLowerCase().includes(sCustomer)) return;
-            if(sSerial && !(job.serial || '').toLowerCase().includes(sSerial)) return;
+            if(sQuick) {
+                const quickHaystack = [
+                    job.mobile ? job.mobile.toString() : '',
+                    job.customer || '',
+                    job.serial || '',
+                    job.model || '',
+                    job.fault || ''
+                ].join(' | ').toLowerCase();
+                if(!quickHaystack.includes(sQuick)) return;
+            }
             if(sItemType !== "ALL" && job.itemType !== sItemType) return;
-            if(sWork !== "ALL" && job.workshop !== sWork) return;
-            if(sTech !== "ALL" && job.tech !== sTech) return;
+            if(sWork !== "ALL" && !(sWork === "UNASSIGNED" ? !(job.workshop && job.workshop.trim()) : job.workshop === sWork)) return;
+            if(sTech !== "ALL" && !(sTech === "UNASSIGNED" ? !(job.tech && job.tech.trim()) : job.tech === sTech)) return;
             if(sStat !== "ALL" && job.status !== sStat) return;
             
-            if(sHandover === "HIDE" && job.isHandedOver) return;
+            // The HIDE rule is skipped when a handover-date filter is active,
+            // since that filter (below) already restricts results to
+            // handed-over jobs only — otherwise the two filters would
+            // contradict each other and always return nothing.
+            if(sHandover === "HIDE" && job.isHandedOver && !wantsHandoverDateFilter) return;
             if(sHandover === "SHOW" && !job.isHandedOver) return;
 
             // Date range filter against job createdTime
             if(fromMs !== null || toMs !== null) {
-                const jobDate = job.createdTime ? new Date(job.createdTime).getTime() : null;
-                if(!jobDate || isNaN(jobDate)) return;
+                const jobDateObj = parseAnyDate(job.createdTime);
+                if(!jobDateObj) return;
+                const jobDate = jobDateObj.getTime();
                 if(fromMs !== null && jobDate < fromMs) return;
                 if(toMs   !== null && jobDate > toMs)   return;
             }
 
+            // Date range filter against the handover timestamp (job.handoverTime).
+            // Only handed-over jobs have a handover timestamp, so this
+            // naturally excludes anything that hasn't been handed over yet.
+            // Uses parseAnyDate() since handoverTime can arrive either as a
+            // friendly "M/D/YYYY, h:mm:ss AM/PM" string or as a raw ISO
+            // timestamp (see parseAnyDate's comment above for why).
+            if(wantsHandoverDateFilter) {
+                if(!job.isHandedOver || !job.handoverTime) return;
+                const handoverDateObj = parseAnyDate(job.handoverTime);
+                if(!handoverDateObj) return;
+                const handoverDateMs = handoverDateObj.getTime();
+                if(hFromMs !== null && handoverDateMs < hFromMs) return;
+                if(hToMs   !== null && handoverDateMs > hToMs)   return;
+            }
+
             // Job passed all filters -> register to array list
             matchingJobsList.push(job);
+        });
 
+        // ── Sort order ───────────────────────────────────────────────────
+        // Applied after filtering so the queue can be ordered independently
+        // of which filters happen to be active.
+        function toTime(val) {
+            const d = parseAnyDate(val);
+            return d ? d.getTime() : NaN;
+        }
+        matchingJobsList.sort((a, b) => {
+            switch(sSort) {
+                case 'createdAsc': {
+                    const ta = toTime(a.createdTime), tb = toTime(b.createdTime);
+                    return (isNaN(ta) ? 0 : ta) - (isNaN(tb) ? 0 : tb);
+                }
+                case 'updatedDesc': {
+                    const ta = toTime(a.updatedTime), tb = toTime(b.updatedTime);
+                    return (isNaN(tb) ? -Infinity : tb) - (isNaN(ta) ? -Infinity : ta);
+                }
+                case 'updatedAsc': {
+                    const ta = toTime(a.updatedTime), tb = toTime(b.updatedTime);
+                    return (isNaN(ta) ? Infinity : ta) - (isNaN(tb) ? Infinity : tb);
+                }
+                case 'jobDesc':
+                    return Number(b.jobNum) - Number(a.jobNum);
+                case 'jobAsc':
+                    return Number(a.jobNum) - Number(b.jobNum);
+                case 'handoverDesc': {
+                    const ta = toTime(a.handoverTime), tb = toTime(b.handoverTime);
+                    return (isNaN(tb) ? -Infinity : tb) - (isNaN(ta) ? -Infinity : ta);
+                }
+                case 'handoverAsc': {
+                    const ta = toTime(a.handoverTime), tb = toTime(b.handoverTime);
+                    return (isNaN(ta) ? Infinity : ta) - (isNaN(tb) ? Infinity : tb);
+                }
+                case 'createdDesc':
+                default: {
+                    const ta = toTime(a.createdTime), tb = toTime(b.createdTime);
+                    return (isNaN(tb) ? 0 : tb) - (isNaN(ta) ? 0 : ta);
+                }
+            }
+        });
+
+        matchingJobsList.forEach(job => {
             const isHistoryOpen = (openAdminHistoryTracker === job.jobNum) ? "block" : "none";
             const tr = document.createElement('tr');
+            tr.dataset.jobnum = job.jobNum;
+            tr.classList.add('job-row-selectable');
+            if (selectedOverrideJobNum === job.jobNum) tr.classList.add('job-row-selected');
+            tr.title = "Click to load this job into Administration Modify Overrides";
+            tr.onclick = function() { selectJobForOverride(job.jobNum); };
             
             const handoverChecked = job.isHandedOver ? "checked" : "";
-            const handoverTimeLabel = job.handoverTime ? `<br><span style="font-size:10px; color:#059669;">📦 Handed Over: ${job.handoverTime}</span>` : "";
+            const handoverTimeLabel = job.handoverTime ? `<br><span style="font-size:10px; color:#059669;">📦 Handed Over: ${formatFriendlyDate(job.handoverTime)}</span>` : "";
 
             tr.innerHTML = `
                 <td colspan="4" style="padding:0; border-bottom:1px solid #e2e8f0;">
@@ -553,19 +1602,25 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
                             <td style="width:20%; padding:12px;">
                                 <span class="status-tag status-${job.status.replace(/\s+/g, '')}">${job.status}</span>
                                 ${handoverTimeLabel}
-                                <div class="switch-container">
+                                <div class="switch-container" onclick="event.stopPropagation()">
                                     <label class="switch">
                                         <input type="checkbox" ${handoverChecked} onchange="toggleHandoverStateSubmit(${job.jobNum}, this.checked)">
                                         <span class="slider"></span>
                                     </label>
                                     <span>Handover</span>
                                 </div>
-                                <a class="history-link" onclick="toggleAdminHistoryPane(${job.jobNum})">🔍 View History</a>
-                                <a class="history-link" style="color:#1e3a8a; margin-left:10px;" onclick="reprintJobCard(${job.jobNum})">🖨️ Reprint Card</a>
+                                <a class="btn-pill-action btn-history-link" onclick="event.stopPropagation(); toggleAdminHistoryPane(${job.jobNum})">🔍 View History</a>
+                                <a class="btn-pill-action btn-print-link" onclick="event.stopPropagation(); reprintJobCard(${job.jobNum})">🖨️ Reprint Card</a>
+                                <a class="btn-invoice-link" onclick="event.stopPropagation(); openInvoiceModal(${job.jobNum}, ${JSON.stringify(job.customer || '').replace(/"/g, '&quot;')}, ${JSON.stringify(job.mobile || '').replace(/"/g, '&quot;')}, ${JSON.stringify(job.itemType || '').replace(/"/g, '&quot;')}, ${JSON.stringify(job.model || '').replace(/"/g, '&quot;')})">🧾 Invoice</a>
+                                <br>
+                                <button type="button" id="informedBtn-${job.jobNum}" class="btn-informed" onclick="event.stopPropagation(); markCustomerInformedSubmit(${job.jobNum}, this)">
+                                    📣 Customer Informed${job.informedCount ? ` <span class="informed-count-badge">${job.informedCount}</span>` : ''}
+                                </button>
+                                ${job.informedLastDate ? `<div class="informed-label" id="informedLastLabel-${job.jobNum}">Last informed: ${formatFriendlyDate(job.informedLastDate)}</div>` : `<div class="informed-label" id="informedLastLabel-${job.jobNum}"></div>`}
                             </td>
                         </tr>
                     </table>
-                    <div class="history-inline-panel" id="history-panel-${job.jobNum}" style="display: ${isHistoryOpen};"></div>
+                    <div class="history-inline-panel" id="history-panel-${job.jobNum}" style="display: ${isHistoryOpen};" onclick="event.stopPropagation()"></div>
                 </td>
             `;
             container.appendChild(tr);
@@ -574,8 +1629,66 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
 
         // Instantly update the metrics cards with filtered dataset criteria
         calculateFilteredCounters(matchingJobsList);
+        renderWorkshopChart(matchingJobsList);
+        renderTechChart(matchingJobsList);
+        renderOldestJobsSlideshow(matchingJobsList);
         // Keep a reference so "Generate Report" always reports on what's currently visible
         currentFilteredJobs = matchingJobsList;
+    }
+
+    // NEW: Click a job card in the pipeline table -> auto-load its data into the
+    // Administration Modify Overrides panel (Job #, Workshop, Tech, Status).
+    function selectJobForOverride(jobNum) {
+        const job = jobsCacheArray.find(j => j.jobNum == jobNum);
+        if (!job) return;
+
+        document.getElementById('oJobNum').value = job.jobNum;
+        document.getElementById('oWorkshop').value = job.workshop || '';
+        document.getElementById('oTech').value = job.tech || '';
+        document.getElementById('oStatus').value = job.status || 'Pending';
+        document.getElementById('oEstimatePrice').value = job.estimatePrice || '';
+        document.getElementById('oTotalPrice').value = job.totalPrice || '';
+        document.getElementById('oComment').value = '';
+
+        // Super-Admin-only extended fields (blank = "leave unchanged" on submit)
+        document.getElementById('oCustomerName').value = job.customer || '';
+        document.getElementById('oMobile').value = job.mobile || '';
+        document.getElementById('oItemType').value = job.itemType || '';
+        document.getElementById('oModel').value = job.model || '';
+        document.getElementById('oSerial').value = job.serial || '';
+        document.getElementById('oFault').value = job.fault || '';
+        document.getElementById('oHandoverTime').value = canonicalToDatetimeLocal_(job.handoverTime);
+
+        selectedOverrideJobNum = job.jobNum;
+
+        const form = document.getElementById('overrideForm');
+        form.classList.add('has-selection');
+        document.getElementById('overrideSelectedBadgeNum').innerText = job.jobNum;
+
+        // Highlight the selected card, clear highlight from any previously selected one
+        document.querySelectorAll('#pipelineRowsContainer tr').forEach(row => {
+            row.classList.toggle('job-row-selected', row.dataset.jobnum == jobNum);
+        });
+
+        // Bring the override panel into view so the auto-filled data is visible
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function clearOverrideSelection() {
+        selectedOverrideJobNum = null;
+        document.getElementById('overrideForm').classList.remove('has-selection');
+        document.getElementById('overrideForm').reset();
+        document.getElementById('oStatus').value = 'Pending';
+        document.querySelectorAll('#pipelineRowsContainer tr').forEach(row => row.classList.remove('job-row-selected'));
+    }
+
+    // Converts the backend's canonical "yyyy-MM-dd HH:mm:ss" timestamp text
+    // into the "yyyy-MM-ddTHH:mm:ss" shape a <input type="datetime-local">
+    // needs for its value. Returns '' for anything it can't recognize.
+    function canonicalToDatetimeLocal_(str) {
+        if (!str) return '';
+        const m = str.toString().trim().match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(:\d{2})?)/);
+        return m ? `${m[1]}T${m[2]}` : '';
     }
 
     function toggleHandoverStateSubmit(jobNum, isChecked) {
@@ -592,13 +1705,187 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
             if(data.success) {
                 fetchLivePipelineData();
             } else {
-                alert("Database transmission layer error. Switch reversion executed.");
+                showToast("Database transmission layer error. Switch reversion executed.", "error");
                 fetchLivePipelineData();
             }
         }).catch(() => {
             fetchLivePipelineData();
         });
     }
+
+    // NEW v11.3: "Mark Customer Informed" — increments the count + timestamp
+    // every time it's clicked, so the badge climbs 1, 2, 3... on repeat taps.
+    function markCustomerInformedSubmit(jobNum, btnEl) {
+        if (btnEl) btnEl.disabled = true;
+        const techLabel = document.getElementById('loggedInTechName') ? document.getElementById('loggedInTechName').innerText : '';
+        fetch(WEB_APP_URL, {
+            method: 'POST',
+            body: JSON.stringify({ action: "markCustomerInformed", jobNum: jobNum, tech: techLabel })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                const job = jobsCacheArray.find(j => j.jobNum == jobNum);
+                if (job) { job.informedCount = data.informedCount; job.informedLastDate = data.informedLastDate; }
+                renderPipelineTable();
+                fetchNotifications();
+            } else {
+                showToast('Could not update: ' + (data.error || 'Unknown error.'), "error");
+                if (btnEl) btnEl.disabled = false;
+            }
+        })
+        .catch(() => {
+            showToast('Network error while updating customer-informed status.', "error");
+            if (btnEl) btnEl.disabled = false;
+        });
+    }
+
+    // ── Notification Bell (v11.3, NEW) ──────────────────────────────────────
+    // Reads the shared getNotifications feed (built from StatusLogs on the
+    // backend) and tracks "cleared up to id X" locally via localStorage, so
+    // viewing/clearing never deletes real data and each device keeps its
+    // own read state.
+    const NOTIF_DISMISS_KEY = 'sap_notif_last_cleared_id';
+    let notifFeedCache = [];
+
+    function getLastClearedNotifId() {
+        return Number(localStorage.getItem(NOTIF_DISMISS_KEY)) || 0;
+    }
+
+    function fetchNotifications() {
+        fetch(`${WEB_APP_URL}?action=getNotifications`)
+        .then(res => res.json())
+        .then(data => { if (data.success) { notifFeedCache = data.notifications; renderNotifPanel(); maybeShowDesktopNotifications(); } })
+        .catch(() => {});
+    }
+
+    // ── Desktop Browser Notifications (NEW) ─────────────────────────────────
+    // Opt-in toggle (persisted per-browser via localStorage) that mirrors new
+    // items from the same notifFeedCache used by the bell, but pops a native
+    // OS/browser notification via the Notification API instead of/along with
+    // the in-app panel. Uses its own high-water mark so enabling it doesn't
+    // dump every historical update, and so "cleared" state in the bell
+    // doesn't affect what's already been popped as a desktop alert.
+    const DESKTOP_NOTIF_ENABLED_KEY = 'sap_desktop_notif_enabled';
+    const DESKTOP_NOTIF_LAST_ID_KEY = 'sap_desktop_notif_last_id';
+
+    function isDesktopNotifEnabled() {
+        return localStorage.getItem(DESKTOP_NOTIF_ENABLED_KEY) === '1'
+            && ('Notification' in window)
+            && Notification.permission === 'granted';
+    }
+
+    function toggleDesktopNotifications(checked) {
+        const toggleEl = document.getElementById('desktopNotifToggle');
+        if (!checked) {
+            localStorage.setItem(DESKTOP_NOTIF_ENABLED_KEY, '0');
+            return;
+        }
+        if (!('Notification' in window)) {
+            showToast('Desktop notifications are not supported in this browser.', "error");
+            if (toggleEl) toggleEl.checked = false;
+            return;
+        }
+        Notification.requestPermission().then(permission => {
+            if (permission === 'granted') {
+                localStorage.setItem(DESKTOP_NOTIF_ENABLED_KEY, '1');
+                // Baseline to "now" so enabling doesn't flood the user with
+                // every past update — only future ones will pop.
+                const maxId = notifFeedCache.length ? Math.max(...notifFeedCache.map(n => n.id)) : 0;
+                localStorage.setItem(DESKTOP_NOTIF_LAST_ID_KEY, maxId);
+                new Notification('Desktop alerts enabled', {
+                    body: 'You\'ll now get a desktop notification when a job status is updated.'
+                });
+            } else {
+                localStorage.setItem(DESKTOP_NOTIF_ENABLED_KEY, '0');
+                if (toggleEl) toggleEl.checked = false;
+                if (permission === 'denied') {
+                    showToast('Notifications are blocked for this site. Enable them in your browser\'s site settings to use Desktop Alerts.', "error", 6000);
+                }
+            }
+        });
+    }
+
+    function maybeShowDesktopNotifications() {
+        if (!isDesktopNotifEnabled()) return;
+        const lastDesktopId = Number(localStorage.getItem(DESKTOP_NOTIF_LAST_ID_KEY)) || 0;
+        const fresh = notifFeedCache.filter(n => n.id > lastDesktopId).sort((a, b) => a.id - b.id);
+        if (fresh.length === 0) return;
+
+        // Cap how many pop at once (e.g. after being away a while) so a big
+        // backlog doesn't spawn a wall of OS notifications.
+        fresh.slice(-5).forEach(n => {
+            try {
+                const notif = new Notification(`Job #${n.jobNum} — ${n.status}`, {
+                    body: n.note || (n.operator ? `Updated by ${n.operator}` : 'Job status updated'),
+                    tag: `sap-notif-${n.id}`
+                });
+                notif.onclick = () => {
+                    window.focus();
+                    const panel = document.getElementById('notifPanel');
+                    if (panel) { panel.style.display = 'block'; }
+                    notif.close();
+                };
+            } catch (e) { /* ignore individual notification failures */ }
+        });
+
+        const maxId = Math.max(...notifFeedCache.map(n => n.id));
+        localStorage.setItem(DESKTOP_NOTIF_LAST_ID_KEY, maxId);
+    }
+    // ─────────────────────────────────────────────────────────────────────────
+
+    function formatNotifTime(ts) {
+        try {
+            const d = new Date(ts);
+            if (isNaN(d.getTime())) return ts;
+            return d.toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+        } catch (e) { return ts; }
+    }
+
+    function renderNotifPanel() {
+        const lastCleared = getLastClearedNotifId();
+        const unreadCount = notifFeedCache.filter(n => n.id > lastCleared).length;
+        const badge = document.getElementById('notifBadge');
+        if (badge) {
+            if (unreadCount > 0) { badge.style.display = 'inline-block'; badge.innerText = unreadCount > 99 ? '99+' : unreadCount; }
+            else { badge.style.display = 'none'; }
+        }
+
+        const list = document.getElementById('notifList');
+        if (!list) return;
+        if (notifFeedCache.length === 0) { list.innerHTML = '<div class="notif-empty">No recent updates.</div>'; return; }
+
+        list.innerHTML = notifFeedCache.map(n => `
+            <div class="notif-item ${n.id > lastCleared ? 'unread' : ''}">
+                <div class="notif-meta"><span>Job #${n.jobNum}</span><span>${formatNotifTime(n.timestamp)}</span></div>
+                <div><strong>${n.status}</strong> — ${n.operator || ''}</div>
+                <div class="notif-note">${n.note || ''}</div>
+            </div>`).join('');
+    }
+
+    function toggleNotifPanel() {
+        const panel = document.getElementById('notifPanel');
+        const willOpen = panel.style.display === 'none';
+        panel.style.display = willOpen ? 'block' : 'none';
+        if (willOpen) fetchNotifications();
+    }
+
+    // "View it, then clear it" — clearing just moves the local watermark up
+    // to the newest id currently loaded; it does not touch the spreadsheet.
+    function clearViewedNotifications() {
+        if (notifFeedCache.length > 0) {
+            const maxId = Math.max(...notifFeedCache.map(n => n.id));
+            localStorage.setItem(NOTIF_DISMISS_KEY, maxId);
+        }
+        renderNotifPanel();
+    }
+
+    document.addEventListener('click', function (e) {
+        const wrap = document.querySelector('.notif-bell-wrap');
+        const panel = document.getElementById('notifPanel');
+        if (wrap && panel && !wrap.contains(e.target)) { panel.style.display = 'none'; }
+    });
+    // ─────────────────────────────────────────────────────────────────────────
 
     function toggleAdminHistoryPane(jobNum) {
         const panel = document.getElementById(`history-panel-${jobNum}`); const willOpen = panel.style.display === "none";
@@ -607,8 +1894,39 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
         else { openAdminHistoryTracker = null; }
     }
 
+    // NEW: operator name -> initials, matching the look used on the Technician Portal's feed
+    function getAdminCommentInitials(name) {
+        const parts = String(name || '?').trim().split(/\s+/).filter(Boolean);
+        if (parts.length === 0) return '?';
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    // NEW: renders a real profile photo when one exists for this operator (e.g. "Tech: John Doe" -> "John Doe"),
+    // otherwise falls back to an initials-circle, same pattern as the Technician Portal.
+    function getAdminAvatarHtml(operatorRaw) {
+        const cleanName = String(operatorRaw || '').replace(/^Tech:\s*/i, '').trim();
+        const picUrl = adminProfilePicsCache[cleanName];
+        if (picUrl) return `<div class="admin-comment-avatar"><img src="${picUrl}" onerror="this.parentElement.innerHTML='${getAdminCommentInitials(cleanName)}'"></div>`;
+        return `<div class="admin-comment-avatar">${getAdminCommentInitials(cleanName)}</div>`;
+    }
+
+    // NEW: fetches the same profile-pic map the Technician Portal uses, so avatars line up across both interfaces.
+    function loadAdminProfilePicsCache() {
+        fetch(`${WEB_APP_URL}?action=getDropdownDataMatrices`).then(res => res.json()).then(data => {
+            if(data.success) adminProfilePicsCache = data.profilePics || {};
+        }).catch(() => {});
+    }
+
+    // NEW: color per status, used for the small chip in each feed entry.
+    function getAdminStatusChipColor(status) {
+        const map = { 'Pending': '#f59e0b', 'Pending for Quotation': '#d97706', 'Ongoing': '#2563eb', 'Warranty Pending': '#6366f1', 'Completed': '#059669', 'Returned': '#b91c1c', "Can't Repair": '#ef4444', 'Warranty Claimed': '#8b5cf6', 'Customer Hold': '#0891b2' };
+        return map[status] || '#64748b';
+    }
+
     function renderAdminHistoryLogsContent(jobNum) {
         const panel = document.getElementById(`history-panel-${jobNum}`); if(!panel) return;
+        panel.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:12px; padding:10px 0;">Loading activity…</div>`;
         fetch(`${WEB_APP_URL}?action=getJobHistory&jobNum=${jobNum}`).then(res => res.json()).then(data => {
             if(!data.success || data.history.length === 0) { 
                 panel.innerHTML = `
@@ -618,23 +1936,32 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
                     </div>`; 
                 return; 
             }
-            let historyHtml = `
-                <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+            // Newest first, same ordering as the Technician Portal's feed.
+            const ordered = data.history.slice().reverse();
+            let feedHtml = `
+                <div class="admin-feed-refresh-row">
                     <button onclick="renderAdminHistoryLogsContent(${jobNum})" style="background:#1e3a8a; color:white; border:none; padding:4px 10px; border-radius:4px; font-size:11px; cursor:pointer; font-weight:bold;">🔄 Refresh Logs</button>
-                </div>`;
-            data.history.forEach(log => {
+                </div>
+                <div class="admin-activity-feed">`;
+            ordered.forEach(log => {
                 let thumbsHtml = "";
                 log.images.forEach(url => { if(url) thumbsHtml += `<img src="${url}" class="admin-thumb" onclick="launchAdminLightbox('${url}')" onerror="this.src='https://cdn-icons-png.flaticon.com/512/13434/13434972.png'">`; });
-                historyHtml += `
-                    <div class="admin-timeline-node">
-                        <div style="display:flex; justify-content:space-between; font-size:11px; color:#64748b; font-weight:bold;"><span>🗓️ ${log.timestamp}</span><span>Op: ${log.operator}</span></div>
-                        <div style="font-weight:600; font-size:12px; margin-top:2px;">State: <span style="color:#1e3a8a;">${log.status}</span></div>
-                        <div style="color:#475569; font-size:12.5px; margin-top:2px;">${log.notes}</div>
-                        <div style="display:flex; flex-wrap:wrap; margin-top:5px;">${thumbsHtml}</div>
-                    </div>
-                `;
+                feedHtml += `
+                    <div class="admin-comment-item">
+                        ${getAdminAvatarHtml(log.operator)}
+                        <div class="admin-comment-bubble">
+                            <div class="admin-comment-bubble-head">
+                                <span class="admin-comment-author">${log.operator}</span>
+                                <span class="admin-comment-status-chip" style="background:${getAdminStatusChipColor(log.status)};">${log.status}</span>
+                                <span class="admin-comment-time">🗓️ ${log.timestamp}</span>
+                            </div>
+                            <div class="admin-comment-notes">${log.notes || ''}</div>
+                            ${thumbsHtml ? `<div class="admin-comment-images">${thumbsHtml}</div>` : ''}
+                        </div>
+                    </div>`;
             });
-            panel.innerHTML = historyHtml;
+            feedHtml += `</div>`;
+            panel.innerHTML = feedHtml;
         });
     }
 
@@ -701,12 +2028,12 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
                 printJobCard(printWinHandle);
             } else {
                 if (printWinHandle) printWinHandle.close();
-                alert('Could not register job: ' + (data.error || 'Unknown error.'));
+                showToast('Could not register job: ' + (data.error || 'Unknown error.'), "error");
             }
         })
         .catch(() => {
             if (printWinHandle) printWinHandle.close();
-            alert('Network error while registering job. Please check your connection and try again.');
+            showToast('Network error while registering job. Please check your connection and try again.', "error");
         })
         .finally(() => {
             regBtn.disabled = false;
@@ -735,16 +2062,40 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
         };
     }
 
+    // Builds the customer-portal link for a given job: pre-fills both the
+    // mobile number and job number so scanning the QR jumps straight to that
+    // job's timeline with zero typing. (The mobile number is already printed
+    // in plain text elsewhere on this same card, so baking it into the QR
+    // link doesn't expose anything the physical card doesn't already show.)
+    function buildCustomerStatusUrl(job) {
+        const params = new URLSearchParams({ mobile: job.mobile || '', job: job.jobNum || '' });
+        return `${CUSTOMER_PORTAL_URL}?${params.toString()}`;
+    }
+
+    // Renders a <img> tag pointing at a hosted QR-code generator for the
+    // given URL. Uses api.qrserver.com (free, no key/library needed) — same
+    // "just point an <img> at a URL" pattern already used for Drive photo
+    // thumbnails elsewhere in this file. Requires the print window to have
+    // internet access, which it already needs for everything else on load.
+    function buildQrImgTag(url, sizePx) {
+        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=${sizePx}x${sizePx}&margin=0&data=${encodeURIComponent(url)}`;
+        return `<img class="qr-img" src="${qrSrc}" alt="Scan to check job status" width="${sizePx}" height="${sizePx}">`;
+    }
+
     // Renders the markup for a single physical card sheet (one copy).
     // copyLabel is stamped on the card, e.g. "CUSTOMER COPY" or "OFFICE COPY".
     function buildCardSheetMarkup(job, copyLabel, esc, termsListHtml) {
+        const statusUrl = buildCustomerStatusUrl(job);
         return `
     <div class="card-sheet print-page">
         <div class="copy-tag">${esc(copyLabel)}</div>
         <div class="card-header">
-            <div>
-                <p class="company-name">${esc(COMPANY_INFO.name)}</p>
-                <div class="company-meta">${esc(COMPANY_INFO.address)}<br>${esc(COMPANY_INFO.phone)} &nbsp;|&nbsp; ${esc(COMPANY_INFO.email)}</div>
+            <div class="card-header-brand">
+                ${LOGO_URL ? `<img class="card-logo" src="${esc(LOGO_URL)}" alt="${esc(COMPANY_INFO.name)} logo">` : ''}
+                <div>
+                    <p class="company-name">${esc(COMPANY_INFO.name)}</p>
+                    <div class="company-meta">${esc(COMPANY_INFO.address)}<br>${esc(COMPANY_INFO.phone)} &nbsp;|&nbsp; ${esc(COMPANY_INFO.email)}</div>
+                </div>
             </div>
             <div class="job-num-box">
                 <div class="label">Job Card No.</div>
@@ -753,6 +2104,14 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
         </div>
 
         <div class="card-title">Repair / Service Job Card</div>
+
+        <div class="qr-status-box">
+            ${buildQrImgTag(statusUrl, 78)}
+            <div class="qr-status-text">
+                <div class="qr-status-title">Track Your Repair Online</div>
+                <div class="qr-status-sub">Scan this code anytime to see live job status &amp; history.</div>
+            </div>
+        </div>
 
         <div class="field-row"><div class="f-label">Customer Name</div><div class="f-value">${esc(job.customerName)}</div></div>
         <div class="field-row"><div class="f-label">Mobile Number</div><div class="f-value">${esc(job.mobile)}</div></div>
@@ -815,6 +2174,8 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
     .copy-tag { position: absolute; top: 7mm; left: 7mm; background: #1e3a8a; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 10px; }
 
     .card-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1e3a8a; padding-bottom: 6px; margin-bottom: 8px; padding-top: 16px; }
+    .card-header-brand { display: flex; align-items: center; gap: 10px; }
+    .card-logo { height: 42px; width: auto; max-width: 120px; object-fit: contain; }
     .company-name { font-size: 17px; font-weight: 800; color: #1e3a8a; margin: 0; }
     .company-meta { font-size: 10px; color: #475569; line-height: 1.4; margin-top: 2px; }
     .job-num-box { text-align: right; }
@@ -822,6 +2183,12 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
     .job-num-box .num { font-size: 22px; font-weight: 800; color: #ea580c; }
 
     .card-title { text-align: center; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #1e293b; margin: 4px 0 10px 0; }
+
+    .qr-status-box { display: flex; align-items: center; gap: 10px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 7px 10px; margin-bottom: 10px; }
+    .qr-status-box .qr-img { flex-shrink: 0; display: block; background: #fff; padding: 3px; border-radius: 3px; }
+    .qr-status-text { font-size: 9.5px; color: #1e3a8a; line-height: 1.4; }
+    .qr-status-title { font-weight: 800; font-size: 11px; }
+    .qr-status-sub { color: #475569; margin-top: 1px; }
 
     .field-row { display: flex; border-bottom: 1px dotted #cbd5e1; padding: 5px 0; font-size: 12px; }
     .field-row .f-label { width: 38%; font-weight: 700; color: #475569; text-transform: uppercase; font-size: 10px; }
@@ -858,14 +2225,14 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
     // in a user-gesture handler) to fill in, instead of opening a fresh one here.
     function openCardPrintWindow(job, existingWin) {
         const printWin = existingWin || window.open('', '_blank', 'width=620,height=880');
-        if (!printWin) { alert('Pop-up blocked. Please allow pop-ups to print the job card.'); return; }
+        if (!printWin) { showToast('Pop-up blocked. Please allow pop-ups to print the job card.', 'error', 6000); return; }
         printWin.document.open();
         printWin.document.write(buildJobCardHtml(job));
         printWin.document.close();
     }
 
     function printJobCard(existingWin) {
-        if (!lastRegisteredJob) { alert('No recently registered job to print. Please register a job first.'); return; }
+        if (!lastRegisteredJob) { showToast('No recently registered job to print. Please register a job first.', 'info'); return; }
         openCardPrintWindow(normalizeJobForCard(lastRegisteredJob), existingWin);
     }
 
@@ -873,16 +2240,68 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
     // Opens its own window synchronously since this is called directly from a click.
     function reprintJobCard(jobNum) {
         const job = jobsCacheArray.find(j => j.jobNum == jobNum);
-        if (!job) { alert('Could not find that job in the current data. Try syncing first.'); return; }
+        if (!job) { showToast('Could not find that job in the current data. Try syncing first.', 'error'); return; }
         openCardPrintWindow(normalizeJobForCard(job));
     }
     // ─────────────────────────────────────────────────────────────────────────
 
     document.getElementById('overrideForm').addEventListener('submit', function(e) {
         e.preventDefault();
-        fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify({ action: "adminModifyJob", jobNum: document.getElementById('oJobNum').value.trim(), workshop: document.getElementById('oWorkshop').value, tech: document.getElementById('oTech').value, status: document.getElementById('oStatus').value }) })
-        .then(res => res.json()).then(data => { if(data.success) { document.getElementById('overrideForm').reset(); fetchLivePipelineData(); } });
+
+        // ── Show "executing" animation on the Execute Force Override button ──
+        const execBtn = document.getElementById('executeOverrideBtn');
+        const execBtnOriginalHtml = execBtn.innerHTML;
+        execBtn.disabled = true;
+        execBtn.innerHTML = '<span class="btn-spinner"></span>Executing Override...';
+        // ───────────────────────────────────────────────────────────────────
+
+        const overriddenJobNum = document.getElementById('oJobNum').value.trim();
+
+        fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify({
+            action: "adminModifyJob",
+            jobNum: overriddenJobNum,
+            requester: currentUsername,
+            workshop: document.getElementById('oWorkshop').value,
+            tech: document.getElementById('oTech').value,
+            status: document.getElementById('oStatus').value,
+            estimatedPrice: document.getElementById('oEstimatePrice').value.trim(),
+            totalPrice: document.getElementById('oTotalPrice').value.trim(),
+            comment: document.getElementById('oComment').value.trim(),
+            // Only actually applied server-side if `requester` checks out as
+            // Super Admin — see adminModifyJob in Code.gs.
+            customerName: document.getElementById('oCustomerName').value.trim(),
+            mobile: document.getElementById('oMobile').value.trim(),
+            itemType: document.getElementById('oItemType').value.trim(),
+            model: document.getElementById('oModel').value.trim(),
+            serial: document.getElementById('oSerial').value.trim(),
+            fault: document.getElementById('oFault').value.trim(),
+            handoverTime: document.getElementById('oHandoverTime').value
+        }) })
+        .then(res => res.json()).then(data => {
+            if(data.success) {
+                document.getElementById('overrideForm').reset();
+                document.getElementById('overrideForm').classList.remove('has-selection');
+                selectedOverrideJobNum = null;
+                showToast(`✓ Override applied to Job #${overriddenJobNum}`, 'success');
+                fetchLivePipelineData().then(() => flashJobRow(overriddenJobNum));
+            } else {
+                showToast('Could not apply override: ' + (data.error || 'Unknown error.'), 'error');
+            }
+        })
+        .catch(() => { showToast('Network error while applying override.', 'error'); })
+        .finally(() => { execBtn.disabled = false; execBtn.innerHTML = execBtnOriginalHtml; });
     });
+
+    // Briefly highlights a job's row in the pipeline table after it changes,
+    // so the admin can visually confirm which row was just updated.
+    function flashJobRow(jobNum) {
+        const row = document.querySelector(`tr[data-jobnum="${jobNum}"]`);
+        if (!row) return;
+        row.classList.remove('row-flash-highlight');
+        void row.offsetWidth; // restart animation if it was already applied
+        row.classList.add('row-flash-highlight');
+        row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
 
     // ── Autocomplete Suggestion Engine ────────────────────────────────────────
     // Field map: input id → which job property to search in jobsCacheArray
@@ -892,8 +2311,13 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
         'model':           job => job.model || '',
         'serial':          job => job.serial || '',
         'fault':           job => job.fault || '',
-        'fCustomerName':   job => job.customer || '',
-        'fSerial':         job => job.serial || ''
+        'fQuickSearch':    job => [
+            job.mobile ? job.mobile.toString() : '',
+            job.customer || '',
+            job.serial || '',
+            job.model || '',
+            job.fault || ''
+        ]
     };
 
     function triggerSuggestion(fieldId, rawValue) {
@@ -910,12 +2334,15 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
         const matches = [];
         jobsCacheArray.forEach(job => {
             const candidate = extractor(job);
-            if (!candidate) return;
-            const candidateLow = candidate.toLowerCase();
-            if (candidateLow.includes(val) && !seen.has(candidate)) {
-                seen.add(candidate);
-                matches.push(candidate);
-            }
+            const candidateList = Array.isArray(candidate) ? candidate : [candidate];
+            candidateList.forEach(c => {
+                if (!c) return;
+                const candidateLow = c.toLowerCase();
+                if (candidateLow.includes(val) && !seen.has(c)) {
+                    seen.add(c);
+                    matches.push(c);
+                }
+            });
         });
 
         if (matches.length === 0) { dropdown.style.display = 'none'; dropdown.innerHTML = ''; return; }
@@ -938,7 +2365,7 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
         // If mobile was picked, auto-run the customer lookup
         if (fieldId === 'mobile') lookupReturningCustomer();
         // If a filter bar field was picked, re-render the table
-        if (fieldId === 'fCustomerName' || fieldId === 'fSerial') renderPipelineTable();
+        if (fieldId === 'fQuickSearch') renderPipelineTable();
     }
 
     // Close all dropdowns when clicking outside
@@ -949,18 +2376,653 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
     });
     // ─────────────────────────────────────────────────────────────────────────
 
+    // ── Invoice System (v11.6) ──────────────────────────────────────────────
+    let allInvoicesList = [];
+    let invoiceLineIdSeq = 0;
+    let currentInvoiceJobNum = null;
+    let currentInvoiceNumOnFile = null; // set when editing an existing invoice
+
+    function switchAdminTab(tab) {
+        if (tab === 'users' && !isCurrentUserSuperAdmin) { showToast('Super Admin access required.', 'error'); tab = 'pipeline'; }
+
+        document.getElementById('pipelineView').style.display = tab === 'pipeline' ? '' : 'none';
+        document.getElementById('invoicesView').style.display = tab === 'invoices' ? '' : 'none';
+        document.getElementById('usersView').style.display = tab === 'users' ? '' : 'none';
+        document.getElementById('tabBtnPipeline').classList.toggle('active', tab === 'pipeline');
+        document.getElementById('tabBtnInvoices').classList.toggle('active', tab === 'invoices');
+        document.getElementById('tabBtnUsers').classList.toggle('active', tab === 'users');
+
+        if (tab === 'invoices' && allInvoicesList.length === 0) fetchInvoicesList();
+        if (tab === 'users') fetchUserManagementData();
+    }
+
+    // ── Users & Workshops management (Super Admin only, v11.8) ─────────────
+    let allUsersList = [];
+    let allWorkshopsMgmtList = [];
+
+    function fetchUserManagementData() {
+        document.getElementById('usersRowsContainer').innerHTML = '<tr><td colspan="4" style="padding:20px; text-align:center; color:#94a3b8;">Loading…</td></tr>';
+        document.getElementById('workshopsRowsContainer').innerHTML = '<tr><td colspan="2" style="padding:20px; text-align:center; color:#94a3b8;">Loading…</td></tr>';
+        fetch(`${WEB_APP_URL}?action=getUserManagementData&requester=${encodeURIComponent(currentUsername)}`)
+        .then(res => res.json())
+        .then(data => {
+            if (!data.success) { showToast(data.error || 'Could not load users/workshops.', 'error'); return; }
+            allUsersList = data.users || [];
+            allWorkshopsMgmtList = data.workshops || [];
+            renderUsersTable();
+            renderWorkshopsTable();
+        })
+        .catch(() => showToast('Network error loading users/workshops.', 'error'));
+    }
+
+    const esc_ = (s) => (s === null || s === undefined) ? '' : String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+    // Safely embeds a JS value as a function-call argument inside an HTML
+    // onclick="..." attribute. JSON.stringify() alone isn't safe here — its
+    // output contains literal " characters that terminate a double-quoted
+    // HTML attribute early, corrupting the markup (and breaking every
+    // onclick after it). Escaping those quotes to &quot; keeps the HTML
+    // attribute intact; the browser un-escapes them before the JS runs.
+    const jsAttr_ = (v) => JSON.stringify(v === null || v === undefined ? '' : v).replace(/"/g, '&quot;');
+
+    function renderUsersTable() {
+        const tbody = document.getElementById('usersRowsContainer');
+        if (allUsersList.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" style="padding:20px; text-align:center; color:#94a3b8;">No users found.</td></tr>';
+            return;
+        }
+        tbody.innerHTML = allUsersList.map(u => `
+            <tr>
+                <td>${esc_(u.username)}</td>
+                <td>${u.profilePicUrl ? `<img src="${u.profilePicUrl}" class="user-avatar-thumb" onerror="this.outerHTML='<span class=\\'user-avatar-thumb-fallback\\'>${getInitialsA(u.techName)}</span>'">` : `<span class="user-avatar-thumb-fallback">${getInitialsA(u.techName)}</span>`} ${esc_(u.techName)}</td>
+                <td>${u.role ? `<span style="background:#1e3a8a; color:white; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:700;">${esc_(u.role)}</span>` : 'Technician'}</td>
+                <td>
+                    <a class="history-link" onclick="editUserRow(${jsAttr_(u.username)}, ${jsAttr_(u.techName)}, ${jsAttr_(u.role)})">✏️ Edit</a> &nbsp;
+                    <a class="history-link" style="color:#dc2626;" onclick="deleteUserRow(${jsAttr_(u.username)})">🗑️ Delete</a>
+                </td>
+            </tr>`).join('');
+    }
+
+    function renderWorkshopsTable() {
+        const tbody = document.getElementById('workshopsRowsContainer');
+        if (allWorkshopsMgmtList.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="2" style="padding:20px; text-align:center; color:#94a3b8;">No workshops found.</td></tr>';
+            return;
+        }
+        tbody.innerHTML = allWorkshopsMgmtList.map(w => `
+            <tr>
+                <td>${esc_(w.name)}</td>
+                <td>
+                    <a class="history-link" onclick="editWorkshopRow(${jsAttr_(w.name)})">✏️ Edit</a> &nbsp;
+                    <a class="history-link" style="color:#dc2626;" onclick="deleteWorkshopRow(${jsAttr_(w.name)})">🗑️ Delete</a>
+                </td>
+            </tr>`).join('');
+    }
+
+    function editUserRow(username, techName, role) {
+        document.getElementById('uOriginalUsername').value = username;
+        document.getElementById('uUsername').value = username;
+        document.getElementById('uTechName').value = techName;
+        document.getElementById('uRole').value = role || '';
+        document.getElementById('uPassword').value = '';
+        document.getElementById('uPasswordHint').innerText = '— leave blank to keep current password';
+        document.getElementById('userFormSubmitBtn').innerText = '💾 Update User';
+        document.getElementById('userFormCancelBtn').style.display = '';
+        document.getElementById('userForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetUserForm() {
+        document.getElementById('userForm').reset();
+        document.getElementById('uOriginalUsername').value = '';
+        document.getElementById('uPasswordHint').innerText = '';
+        document.getElementById('userFormSubmitBtn').innerText = '💾 Save User';
+        document.getElementById('userFormCancelBtn').style.display = 'none';
+    }
+
+    function deleteUserRow(username) {
+        if (username.toLowerCase() === currentUsername.toLowerCase()) { showToast("You can't delete your own logged-in account.", 'error'); return; }
+        if (!confirm(`Delete user "${username}"? This cannot be undone.`)) return;
+        fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify({ action: 'deleteUser', requester: currentUsername, username: username }) })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) { showToast('User deleted.', 'success'); fetchUserManagementData(); }
+            else { showToast(data.error || 'Could not delete user.', 'error'); }
+        })
+        .catch(() => showToast('Network error deleting user.', 'error'));
+    }
+
+    document.getElementById('userForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const payload = {
+            action: 'saveUser',
+            requester: currentUsername,
+            originalUsername: document.getElementById('uOriginalUsername').value.trim(),
+            username: document.getElementById('uUsername').value.trim(),
+            password: document.getElementById('uPassword').value,
+            techName: document.getElementById('uTechName').value.trim(),
+            role: document.getElementById('uRole').value
+        };
+        fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(payload) })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                showToast('User saved.', 'success');
+                resetUserForm();
+                fetchUserManagementData();
+            } else { showToast(data.error || 'Could not save user.', 'error'); }
+        })
+        .catch(() => showToast('Network error saving user.', 'error'));
+    });
+
+    function editWorkshopRow(name) {
+        document.getElementById('wOriginalName').value = name;
+        document.getElementById('wName').value = name;
+        document.getElementById('workshopFormSubmitBtn').innerText = '💾 Update Workshop';
+        document.getElementById('workshopFormCancelBtn').style.display = '';
+        document.getElementById('workshopForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetWorkshopForm() {
+        document.getElementById('workshopForm').reset();
+        document.getElementById('wOriginalName').value = '';
+        document.getElementById('workshopFormSubmitBtn').innerText = '💾 Save Workshop';
+        document.getElementById('workshopFormCancelBtn').style.display = 'none';
+    }
+
+    function deleteWorkshopRow(name) {
+        if (!confirm(`Delete workshop "${name}"? This cannot be undone.`)) return;
+        fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify({ action: 'deleteWorkshop', requester: currentUsername, name: name }) })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) { showToast('Workshop deleted.', 'success'); fetchUserManagementData(); }
+            else { showToast(data.error || 'Could not delete workshop.', 'error'); }
+        })
+        .catch(() => showToast('Network error deleting workshop.', 'error'));
+    }
+
+    document.getElementById('workshopForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const payload = {
+            action: 'saveWorkshop',
+            requester: currentUsername,
+            originalName: document.getElementById('wOriginalName').value.trim(),
+            name: document.getElementById('wName').value.trim()
+        };
+        fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(payload) })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) { showToast('Workshop saved.', 'success'); resetWorkshopForm(); fetchUserManagementData(); }
+            else { showToast(data.error || 'Could not save workshop.', 'error'); }
+        })
+        .catch(() => showToast('Network error saving workshop.', 'error'));
+    });
+
+    function addInvoiceLineItem(item) {
+        const id = 'li-' + (invoiceLineIdSeq++);
+        const tbody = document.getElementById('invoiceLineItemsBody');
+        const tr = document.createElement('tr');
+        tr.id = id;
+        const desc = item && item.desc ? item.desc : '';
+        const qty = item && item.qty !== undefined ? item.qty : 1;
+        const price = item && item.price !== undefined ? item.price : (item && item.unitPrice !== undefined ? item.unitPrice : '');
+        const discount = item && item.discount !== undefined ? item.discount : 0;
+        const warranty = item && item.warranty ? item.warranty : '';
+        tr.innerHTML = `
+            <td><input type="text" value="${(desc || '').replace(/"/g,'&quot;')}" oninput="recalcInvoiceTotals()" placeholder="e.g. Printer/Scanner Repairing &amp; Service"></td>
+            <td><input type="number" min="0" step="0.01" class="li-price" value="${price}" oninput="recalcInvoiceTotals()"></td>
+            <td><input type="number" min="0" step="0.01" class="li-discount" value="${discount}" oninput="recalcInvoiceTotals()"></td>
+            <td class="line-disprice-out">Rs. 0.00</td>
+            <td><input type="number" min="0" step="1" class="li-qty" value="${qty}" oninput="recalcInvoiceTotals()"></td>
+            <td class="line-amount-out">Rs. 0.00</td>
+            <td>
+                <select class="li-warranty" onchange="recalcInvoiceTotals()">
+                    <option value="">No Warranty</option>
+                    <option value="14 Days">14 Days</option>
+                    <option value="03 Months">03 Months</option>
+                    <option value="06 Months">06 Months</option>
+                    <option value="01 Year">01 Year</option>
+                    <option value="02 Years">02 Years</option>
+                    <option value="03 Years">03 Years</option>
+                </select>
+            </td>
+            <td><span class="invoice-line-remove" onclick="removeInvoiceLineItem('${id}')">✕</span></td>
+        `;
+        tbody.appendChild(tr);
+        tr.querySelector('.li-warranty').value = warranty;
+        recalcInvoiceTotals();
+    }
+
+    function removeInvoiceLineItem(id) {
+        const row = document.getElementById(id);
+        if (row) row.remove();
+        recalcInvoiceTotals();
+    }
+
+    function readInvoiceLineItemsFromForm() {
+        const rows = document.querySelectorAll('#invoiceLineItemsBody tr');
+        const items = [];
+        rows.forEach(row => {
+            const desc = row.querySelector('td:first-child input').value.trim();
+            const price = Number(row.querySelector('.li-price').value) || 0;
+            const discount = Math.max(0, Math.min(Number(row.querySelector('.li-discount').value) || 0, price));
+            const qty = Number(row.querySelector('.li-qty').value) || 0;
+            const warranty = row.querySelector('.li-warranty') ? row.querySelector('.li-warranty').value : '';
+            const disPrice = Math.max(0, price - discount);
+            const amount = qty * disPrice;
+            row.querySelector('.line-disprice-out').innerText = 'Rs. ' + disPrice.toFixed(2);
+            row.querySelector('.line-amount-out').innerText = 'Rs. ' + amount.toFixed(2);
+            if (desc) items.push({ desc: desc, qty: qty, price: price, discount: discount, unitPrice: disPrice, amount: amount, warranty: warranty });
+        });
+        return items;
+    }
+
+    function recalcInvoiceTotals() {
+        const items = readInvoiceLineItemsFromForm();
+        const subtotal = items.reduce((s, it) => s + (it.price * it.qty), 0);
+        const discountAmount = items.reduce((s, it) => s + (it.discount * it.qty), 0);
+        const total = items.reduce((s, it) => s + it.amount, 0);
+
+        const amountPaid = Number(document.getElementById('invAmountPaid').value) || 0;
+        const balance = Math.max(0, total - amountPaid);
+        const status = amountPaid <= 0 ? 'Unpaid' : (balance <= 0.01 ? 'Paid' : 'Partial');
+        const paymentMethod = document.getElementById('invPaymentMethod').value || 'Cash';
+
+        document.getElementById('invTotalOut').innerText = 'Rs. ' + total.toFixed(2);
+        document.getElementById('invPaidLabelOut').innerText = paymentMethod;
+        document.getElementById('invAmountPaidOut').innerText = 'Rs. ' + amountPaid.toFixed(2);
+        document.getElementById('invBalanceOut').innerText = 'Rs. ' + balance.toFixed(2);
+        const statusEl = document.getElementById('invPaymentStatusOut');
+        statusEl.innerText = status + (balance > 0 ? ` (Balance Rs. ${balance.toFixed(2)})` : '');
+        statusEl.style.color = status === 'Paid' ? '#059669' : (status === 'Partial' ? '#b45309' : '#b91c1c');
+
+        return { subtotal, discountAmount, total, amountPaid, balance, status, items };
+    }
+
+    // Sets text on an element by id if it exists; warns (instead of throwing)
+    // if it doesn't, so a stale/mismatched page can't silently kill the rest
+    // of openInvoiceModal partway through.
+    function setTextSafe_(id, text) {
+        const el = document.getElementById(id);
+        if (!el) { console.warn(`Invoice modal: expected element #${id} was not found on the page.`); return; }
+        el.innerText = text;
+    }
+
+    // Looks up the job's Model/Brand and registered Fault / Item Description
+    // (the text entered on the Job Registry form) so a brand-new invoice can
+    // start with a pre-filled first line item like "HP Laptop 15s — Screen not
+    // turning on" instead of a blank description.
+    // Falls back to whatever pieces are available, or a blank line item if none.
+    function firstLineItemFromJob_(jobNum) {
+        const job = jobsCacheArray.find(j => String(j.jobNum) === String(jobNum));
+        if (!job) return undefined;
+        const model = (job.model || '').trim();
+        const fault = (job.fault || '').trim();
+        const desc = model && fault ? `${model} — ${fault}` : (model || fault);
+        return desc ? { desc: desc } : undefined;
+    }
+
+    function openInvoiceModal(jobNum, customerName, mobile, itemType, model) {
+        currentInvoiceJobNum = jobNum;
+        currentInvoiceNumOnFile = null;
+        setTextSafe_('invJobNumLabel', jobNum);
+        setTextSafe_('invCustomerLabel', '👤 ' + (customerName || 'Client'));
+        setTextSafe_('invMobileLabel', '📞 ' + (mobile || 'N/A'));
+        setTextSafe_('invItemLabel', '🖥️ ' + (itemType || '') + (model ? ' — ' + model : ''));
+        document.getElementById('invoiceLineItemsBody').innerHTML = '';
+        document.getElementById('invWarrantyPeriod').value = '';
+        document.getElementById('invWarrantyNote').value = '';
+        document.getElementById('invWarrantySerial').value = '';
+        document.getElementById('invAmountPaid').value = 0;
+        document.getElementById('invPaymentMethod').value = 'Cash';
+        document.getElementById('invNotes').value = '';
+        document.getElementById('invAutoHandoverToggle').checked = true;
+        setTextSafe_('invoiceModalTitle', `🧾 Loading invoice — Job #${jobNum}...`);
+        document.getElementById('invoiceModalOverlay').style.display = 'flex';
+
+        // Try to prefill from an existing invoice for this job, if one exists.
+        fetch(`${WEB_APP_URL}?action=getInvoiceForJob&jobNum=${jobNum}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.success && data.invoice) {
+                    const inv = data.invoice;
+                    currentInvoiceNumOnFile = inv.invoiceNum;
+                    setTextSafe_('invoiceModalTitle', `🧾 Invoice #${inv.invoiceNum} — Job #${jobNum}`);
+                    (inv.lineItems || []).forEach(it => addInvoiceLineItem(it));
+                    document.getElementById('invWarrantyPeriod').value = inv.warrantyPeriod || '';
+                    document.getElementById('invWarrantyNote').value = inv.warrantyNote || '';
+                    document.getElementById('invWarrantySerial').value = inv.warrantySerial || '';
+                    document.getElementById('invAmountPaid').value = inv.amountPaid || 0;
+                    document.getElementById('invPaymentMethod').value = inv.paymentMethod || 'Cash';
+                    document.getElementById('invNotes').value = inv.notes || '';
+                } else {
+                    setTextSafe_('invoiceModalTitle', `🧾 New Invoice — Job #${jobNum}`);
+                    addInvoiceLineItem(firstLineItemFromJob_(jobNum));
+                }
+                recalcInvoiceTotals();
+            })
+            .catch(() => { addInvoiceLineItem(firstLineItemFromJob_(jobNum)); recalcInvoiceTotals(); });
+    }
+
+    function closeInvoiceModal() {
+        document.getElementById('invoiceModalOverlay').style.display = 'none';
+    }
+
+    function saveInvoiceSubmit(printAfter) {
+        const calc = recalcInvoiceTotals();
+        if (calc.items.length === 0) { showToast('Add at least one line item first.', 'error'); return; }
+
+        // Popup blockers only trust window.open() when it happens synchronously
+        // inside the click handler — not after an awaited fetch resolves. So we
+        // open a blank tab right now (still inside the click), and write the
+        // actual invoice HTML into it later, once the save response comes back.
+        const printWin = printAfter ? window.open('', '_blank') : null;
+        if (printAfter && !printWin) {
+            showToast('Popup blocked — please allow popups for this site, then try Save & Print again.', 'error');
+        }
+
+        const techLabel = document.getElementById('loggedInTechName') ? document.getElementById('loggedInTechName').innerText : 'Admin';
+        const btn = printAfter ? document.getElementById('invSavePrintBtn') : document.getElementById('invSaveBtn');
+        const originalLabel = btn.innerText;
+        btn.disabled = true; btn.innerText = 'Saving...';
+
+        const payload = {
+            action: 'saveInvoice',
+            jobNum: currentInvoiceJobNum,
+            lineItems: calc.items,
+            warrantyPeriod: document.getElementById('invWarrantyPeriod').value,
+            warrantyNote: document.getElementById('invWarrantyNote').value.trim(),
+            warrantySerial: document.getElementById('invWarrantySerial').value.trim(),
+            amountPaid: calc.amountPaid,
+            paymentMethod: document.getElementById('invPaymentMethod').value || 'Cash',
+            paymentStatus: calc.status,
+            notes: document.getElementById('invNotes').value.trim(),
+            createdBy: techLabel
+        };
+
+        fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(payload) })
+            .then(res => res.json())
+            .then(data => {
+                btn.disabled = false; btn.innerText = originalLabel;
+                if (!data.success) {
+                    showToast(data.error || 'Failed to save invoice.', 'error');
+                    if (printWin && !printWin.closed) printWin.close();
+                    return;
+                }
+                showToast(`Invoice #${data.invoiceNum} saved.`, 'success');
+                currentInvoiceNumOnFile = data.invoiceNum;
+                allInvoicesList = []; // force a fresh fetch next time the Invoices tab is viewed
+
+                // Auto-handover: reuses the same toggleHandoverStatus action the
+                // pipeline's own Handover switch calls, so no backend change is
+                // needed. Only fires the write when the switch is on — leave it
+                // off per-invoice, or flip the default in the modal, to skip this.
+                if (document.getElementById('invAutoHandoverToggle').checked) {
+                    toggleHandoverStateSubmit(currentInvoiceJobNum, true);
+                }
+
+                if (printAfter) {
+                    printInvoiceWindow(Object.assign({}, payload, {
+                        invoiceNum: data.invoiceNum, subtotal: data.subtotal !== undefined ? data.subtotal : calc.subtotal,
+                        total: data.total !== undefined ? data.total : calc.total,
+                        balance: data.balance !== undefined ? data.balance : calc.balance,
+                        customerName: document.getElementById('invCustomerLabel').innerText.replace('👤 ', ''),
+                        mobile: document.getElementById('invMobileLabel').innerText.replace('📞 ', '')
+                    }), printWin);
+                } else {
+                    closeInvoiceModal();
+                }
+            })
+            .catch(() => { btn.disabled = false; btn.innerText = originalLabel; showToast('Network error saving invoice.', 'error'); if (printWin && !printWin.closed) printWin.close(); });
+    }
+
+    // Standard warranty terms printed on every invoice. Edit freely.
+    const INVOICE_TERMS = [
+        "14 days needed for warranty covers.",
+        "Warranty period referred to = 1 year = 365-14 days, 2 year = 730-28 days, 3 year = 1095-42 days (Excluding Public Holidays). Warranty covers only manufacture's defects, damages or defects due to other causes such as improper operation, Power fluctuation, lightning or any other natural disaster are not included under this warranty.",
+        "Goods once sold are not returnable under any circumstances.",
+        "No warranty will be accepted without purchase invoice.",
+        "PLEASE PRODUCE THE INVOICE FOR WARRANTY CLAIMS."
+    ];
+
+    function printInvoiceWindow(inv, existingWin) {
+        const esc = (s) => (s === null || s === undefined) ? '' : String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const money = (n) => Number(n || 0).toLocaleString('en-LK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        const rowsHtml = (inv.lineItems || []).map(it => {
+            const price = it.price !== undefined ? Number(it.price) : Number(it.unitPrice || 0);
+            const discount = Number(it.discount || 0);
+            const disPrice = it.unitPrice !== undefined ? Number(it.unitPrice) : Math.max(0, price - discount);
+            const qty = Number(it.qty || 0);
+            const amount = it.amount !== undefined ? Number(it.amount) : qty * disPrice;
+            return `
+            <tr>
+                <td style="padding:4px 5px; border-bottom:1px solid #e2e8f0;">${esc(it.desc)}</td>
+                <td style="padding:4px 5px; border-bottom:1px solid #e2e8f0; text-align:right;">${money(price)}</td>
+                <td style="padding:4px 5px; border-bottom:1px solid #e2e8f0; text-align:right;">${money(discount)}</td>
+                <td style="padding:4px 5px; border-bottom:1px solid #e2e8f0; text-align:right;">${money(disPrice)}</td>
+                <td style="padding:4px 5px; border-bottom:1px solid #e2e8f0; text-align:center;">${money(qty).replace(/\.00$/, '')}</td>
+                <td style="padding:4px 5px; border-bottom:1px solid #e2e8f0; text-align:right;">${money(amount)}</td>
+                <td style="padding:4px 5px; border-bottom:1px solid #e2e8f0; text-align:center;">${it.warranty ? esc(it.warranty) : '—'}</td>
+            </tr>`;
+        }).join('');
+
+        const total = Number(inv.total || 0);
+        const amountPaid = Number(inv.amountPaid || 0);
+        const balance = Math.max(0, total - amountPaid);
+        const payLabel = inv.paymentMethod || 'Cash';
+
+        const warrantyLine = inv.warrantyPeriod
+            ? `<div class="warranty-line"><strong>Warranty:</strong> ${esc(inv.warrantyPeriod)}${inv.warrantySerial ? ` &nbsp; S/No: ${esc(inv.warrantySerial)}` : ''}${inv.warrantyNote ? ` &nbsp; ${esc(inv.warrantyNote)}` : ''}</div>`
+            : '';
+
+        const termsHtml = INVOICE_TERMS.map((t, i) => `<li>${esc(t)}</li>`).join('');
+
+        const html = `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Invoice ${esc(inv.invoiceNum)}</title>
+<style>
+    @page { size: A5; margin: 8mm; }
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; margin: 0; padding: 0; font-size: 10.5px; }
+    .sheet { border: 2px solid #0f172a; padding: 6mm; min-height: 194mm; display: flex; flex-direction: column; }
+
+    .inv-header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 7px; border-bottom: 1.5px solid #0f172a; }
+    .inv-header-brand { display: flex; flex-direction: column; }
+    .inv-logo { height: 34px; width: auto; max-width: 150px; object-fit: contain; margin-bottom: 4px; }
+    .brand-logo { font-size: 18px; font-weight: 900; letter-spacing: 0.3px; }
+    .brand-logo .sap-orange { color: #ea580c; }
+    .brand-logo .sap-dark { color: #0f172a; }
+    .brand-sub { font-size: 9px; font-weight: 800; letter-spacing: 2px; color: #0f172a; margin-top: -3px; }
+    .company-meta { font-size: 8.5px; color: #334155; line-height: 1.4; margin-top: 4px; }
+    .company-meta .branches { color: #ea580c; font-weight: 700; }
+    .inv-meta { text-align: right; font-size: 9.5px; }
+    .inv-meta div { margin-bottom: 3px; }
+    .inv-meta .lbl { color: #64748b; font-weight: 600; }
+    .inv-meta .val { font-weight: 800; color: #0f172a; }
+
+    .bill-title { text-align: right; font-weight: 900; font-size: 10.5px; margin-top: 8px; color: #0f172a; }
+    .customer-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; font-size: 10.5px; }
+    .customer-row .lbl { color: #475569; font-weight: 700; }
+    .customer-row .val { font-weight: 800; }
+
+    table.items-table { width: 100%; border-collapse: collapse; margin-top: 9px; }
+    table.items-table thead th { background: #bfdbfe; color: #0f172a; text-align: left; padding: 5px 6px; font-size: 9px; font-weight: 800; }
+    table.items-table thead th.num { text-align: right; }
+    table.items-table thead th.center { text-align: center; }
+
+    .warranty-line { margin-top: 7px; font-size: 9.5px; color: #1d4ed8; font-weight: 700; }
+
+    .totals-box { margin-left: auto; margin-top: 9px; width: 190px; }
+    .totals-row { display: flex; justify-content: space-between; padding: 3px 0; font-size: 10px; }
+    .totals-row.total-row { font-weight: 900; font-size: 12px; border-top: 1px solid #0f172a; border-bottom: 1px solid #0f172a; padding: 4px 0; margin-top: 3px; }
+    .totals-row.balance-row { font-weight: 800; }
+
+    .note-block { margin-top: auto; padding-top: 12px; }
+    .note-block .terms-title { font-weight: 800; font-size: 9px; text-transform: uppercase; color: #0f172a; margin-bottom: 3px; }
+    .note-block ol { margin: 0; padding-left: 13px; font-size: 7.5px; color: #334155; line-height: 1.4; }
+
+    .sig-row { display: flex; justify-content: space-between; margin-top: 16px; gap: 10px; }
+    .sig-row .sig-box { flex: 1; text-align: center; font-size: 9px; color: #334155; }
+    .sig-row .sig-line { border-top: 1px solid #0f172a; padding-top: 3px; margin-top: 16px; }
+
+    .brand-footer { text-align: center; font-size: 7.5px; color: #64748b; margin-top: 9px; border-top: 1px solid #cbd5e1; padding-top: 5px; font-weight: 700; letter-spacing: 0.3px; }
+
+    @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+    <div class="sheet">
+        <div class="inv-header">
+            <div class="inv-header-brand">
+                ${LOGO_URL ? `<img class="inv-logo" src="${esc(LOGO_URL)}" alt="${esc(COMPANY_INFO.name)} logo">` : `<div class="brand-logo"><span class="sap-orange">SAP</span> <span class="sap-dark">COMPUTERS</span></div>`}
+                <div class="company-meta">
+                    ${esc(COMPANY_INFO.address)}<br>
+                    <span class="branches">${esc(COMPANY_INFO.phone)}</span><br>
+                    ${esc(COMPANY_INFO.email)}
+                </div>
+            </div>
+            <div class="inv-meta">
+                <div><span class="lbl">Date:</span> <span class="val">${new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</span></div>
+                <div><span class="lbl">Job Number:</span> <span class="val">#${esc(inv.jobNum || currentInvoiceJobNum || '')}</span></div>
+                <div><span class="lbl">Invoice Number:</span> <span class="val">${esc(inv.invoiceNum || '')}</span></div>
+            </div>
+        </div>
+
+        <div class="bill-title">Customer Bill</div>
+        <div class="customer-row">
+            <span><span class="lbl">Customer Name:</span> <span class="val">${esc(inv.customerName)}</span></span>
+            <span class="lbl">${esc(inv.mobile)}</span>
+        </div>
+
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th class="num">Price</th>
+                    <th class="num">Discount</th>
+                    <th class="num">Dis/Price</th>
+                    <th class="center">Qty</th>
+                    <th class="num">Amount</th>
+                    <th class="center">Warranty</th>
+                </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+        </table>
+
+        ${warrantyLine}
+
+        <div class="totals-box">
+            <div class="totals-row total-row"><span>Total</span><span>${money(total)}</span></div>
+            <div class="totals-row"><span>${esc(payLabel)}</span><span>${money(amountPaid)}</span></div>
+            <div class="totals-row balance-row"><span>Balance</span><span>${money(balance)}</span></div>
+        </div>
+
+        ${inv.notes ? `<p style="margin-top:9px; font-size:9px; color:#475569;"><strong>Note:</strong> ${esc(inv.notes)}</p>` : ''}
+
+        <div class="note-block">
+            <div class="terms-title">Terms &amp; Conditions</div>
+            <ol>${termsHtml}</ol>
+
+            <div class="sig-row">
+                <div class="sig-box"><div class="sig-line">Issuing Officer Signature</div></div>
+                <div class="sig-box"><div class="sig-line">Approved by</div></div>
+                <div class="sig-box"><div class="sig-line">Customer Signature</div></div>
+            </div>
+
+            <div class="brand-footer">Software Solution by SAP COMPUTERS (PVT) Ltd Software Team</div>
+        </div>
+    </div>
+    <script>window.onload = function(){ window.print(); };<\/script>
+</body></html>`;
+
+        // If a window handle was already opened synchronously by the caller
+        // (see saveInvoiceSubmit), reuse it — writing into it later is fine,
+        // it's only the window.open() call itself that must happen inside a
+        // direct click handler, or popup blockers silently kill it. Falling
+        // back to opening our own window here still works for the Invoices
+        // tab's "Print" link, which calls this function directly on click
+        // with no fetch in between.
+        const win = (existingWin && !existingWin.closed) ? existingWin : window.open('', '_blank');
+        if (!win) {
+            showToast('Popup blocked — please allow popups for this site and try again.', 'error');
+            return;
+        }
+        win.document.write(html);
+        win.document.close();
+    }
+
+    function fetchInvoicesList() {
+        const container = document.getElementById('invoicesRowsContainer');
+        container.innerHTML = '<tr><td colspan="5" style="padding:20px; text-align:center; color:#94a3b8;">Loading invoices…</td></tr>';
+        fetch(`${WEB_APP_URL}?action=getInvoicesList`)
+            .then(res => res.json())
+            .then(data => {
+                if (!data.success) { container.innerHTML = '<tr><td colspan="5" style="padding:20px; text-align:center; color:#ef476f;">Failed to load invoices.</td></tr>'; return; }
+                allInvoicesList = data.invoices || [];
+                renderInvoicesTable();
+            })
+            .catch(() => { container.innerHTML = '<tr><td colspan="5" style="padding:20px; text-align:center; color:#ef476f;">Network error loading invoices.</td></tr>'; });
+    }
+
+    function renderInvoicesTable() {
+        const container = document.getElementById('invoicesRowsContainer');
+        const search = (document.getElementById('ifSearch').value || '').toLowerCase().trim();
+        const statusFilter = document.getElementById('ifPaymentStatus').value;
+        const dateFrom = document.getElementById('ifDateFrom').value;
+        const dateTo = document.getElementById('ifDateTo').value;
+
+        const filtered = allInvoicesList.filter(inv => {
+            if (statusFilter !== 'ALL' && inv.paymentStatus !== statusFilter) return false;
+            if (search) {
+                const haystack = `${inv.invoiceNum} ${inv.jobNum} ${inv.customerName} ${inv.mobile}`.toLowerCase();
+                if (!haystack.includes(search)) return false;
+            }
+            if (dateFrom || dateTo) {
+                const d = new Date(inv.createdDate);
+                if (dateFrom && d < new Date(dateFrom)) return false;
+                if (dateTo && d > new Date(dateTo + 'T23:59:59')) return false;
+            }
+            return true;
+        });
+
+        if (filtered.length === 0) {
+            container.innerHTML = '<tr><td colspan="5" style="padding:20px; text-align:center; color:#94a3b8;">No invoices match your filters.</td></tr>';
+            return;
+        }
+
+        container.innerHTML = filtered.map(inv => `
+            <tr>
+                <td><strong>#${inv.invoiceNum}</strong><br><span style="font-size:11px; color:#64748b;">${new Date(inv.createdDate).toLocaleString()}</span></td>
+                <td>Job #${inv.jobNum}<br><span style="font-size:11px; color:#64748b;">${inv.customerName || ''} — ${inv.mobile || ''}</span></td>
+                <td>Total: <strong>Rs. ${Number(inv.total).toFixed(2)}</strong><br><span style="font-size:11px; color:#64748b;">Paid: Rs. ${Number(inv.amountPaid).toFixed(2)} | Bal: Rs. ${Number(inv.balance).toFixed(2)}</span></td>
+                <td><span class="invoice-status-tag invoice-status-${inv.paymentStatus}">${inv.paymentStatus}</span>${inv.paymentMethod ? `<br><span style="font-size:11px; color:#64748b;">${inv.paymentMethod}</span>` : ''}</td>
+                <td>
+                    <a class="history-link" onclick="openInvoiceModal(${inv.jobNum}, ${JSON.stringify(inv.customerName || '').replace(/"/g, '&quot;')}, ${JSON.stringify(inv.mobile || '').replace(/"/g, '&quot;')}, ${JSON.stringify(inv.itemType || '').replace(/"/g, '&quot;')}, ${JSON.stringify(inv.model || '').replace(/"/g, '&quot;')})">✏️ Edit</a><br>
+                    <a class="history-link" style="color:#1e3a8a;" onclick="printInvoiceWindow(${JSON.stringify(inv).replace(/"/g, '&quot;')})">🖨️ Print</a>
+                </td>
+            </tr>
+        `).join('');
+    }
+
     function initDashboardData() {
         loadDynamicWorkshopsAndTechDropdowns();
+        loadAdminProfilePicsCache();
         fetchLivePipelineData();
-        setInterval(() => {
-            if (openAdminHistoryTracker === null) {
-                fetchLivePipelineData();
-            }
-        }, 30000);
+        fetchNotifications();
+     createJitteredPoller(() => {
+       if (openAdminHistoryTracker === null) {
+            fetchLivePipelineData();
+         }
+     }, 30000, 8000); // ~22-38s, randomized each cycle
+     createJitteredPoller(fetchNotifications, 25000, 6000); // ~19-31s, randomized each cycle
     }
 
     window.addEventListener('DOMContentLoaded', () => {
         checkExistingSession();
+        const desktopToggle = document.getElementById('desktopNotifToggle');
+        if (desktopToggle) { desktopToggle.checked = isDesktopNotifEnabled(); }
     });
 
     // ── Login Gate ───────────────────────────────────────────────────────
@@ -973,22 +3035,157 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
         if (!saved) return;
         try {
             const parsed = JSON.parse(saved);
-            grantAccess(parsed.techName);
+            grantAccess(parsed.techName, parsed.username, parsed.role, parsed.profilePicUrl);
         } catch (e) {
             sessionStorage.removeItem(AUTH_SESSION_KEY);
         }
     }
 
-    function grantAccess(techName) {
+    function grantAccess(techName, username, role, profilePicUrl) {
+        currentUsername = username || '';
+        currentUserRole = role || '';
+        isCurrentUserSuperAdmin = (currentUserRole || '').trim().toLowerCase() === 'super admin';
+        currentProfilePicUrlA = profilePicUrl || '';
+        updateProfileAvatarUIA(techName);
+
         document.getElementById('loginGate').style.display = 'none';
         document.getElementById('sessionBar').style.display = 'flex';
-        document.getElementById('loggedInTechName').innerText = techName || 'Admin';
+        document.getElementById('loggedInTechName').innerText = (techName || 'Admin') + (isCurrentUserSuperAdmin ? ' (Super Admin)' : '');
+
+        const usersTabBtn = document.getElementById('tabBtnUsers');
+        if (usersTabBtn) usersTabBtn.style.display = isCurrentUserSuperAdmin ? '' : 'none';
+        const superAdminOverrideFields = document.getElementById('oSuperAdminFields');
+        if (superAdminOverrideFields) superAdminOverrideFields.style.display = isCurrentUserSuperAdmin ? '' : 'none';
+
         initDashboardData();
     }
 
     function logoutAdmin() {
         sessionStorage.removeItem(AUTH_SESSION_KEY);
         location.reload();
+    }
+
+    // ── Profile Settings modal (NEW v11.10) ─────────────────────────────
+    function getInitialsA(name) {
+        const parts = String(name || '?').trim().split(/\s+/).filter(Boolean);
+        if (parts.length === 0) return '?';
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function updateProfileAvatarUIA(techName) {
+        const label = techName || (document.getElementById('loggedInTechName') ? document.getElementById('loggedInTechName').innerText : '');
+        const img = document.getElementById('profileAvatarImgA');
+        const fallback = document.getElementById('profileAvatarFallbackA');
+        if (!img || !fallback) return;
+        if (currentProfilePicUrlA) {
+            img.src = currentProfilePicUrlA; img.style.display = 'block'; fallback.style.display = 'none';
+        } else {
+            img.style.display = 'none'; fallback.style.display = 'flex'; fallback.innerText = getInitialsA(label);
+        }
+    }
+
+    function openProfileModalA() {
+        selectedProfilePicBase64A = null;
+        document.getElementById('profileNewPasswordA').value = "";
+        document.getElementById('profileConfirmPasswordA').value = "";
+        document.getElementById('profileCurrentPasswordA').value = "";
+        document.getElementById('profilePicFileInputA').value = "";
+        document.getElementById('profileModalMsgA').style.display = 'none';
+
+        const previewImg = document.getElementById('profilePicPreviewImgA');
+        const previewFallback = document.getElementById('profilePicPreviewFallbackA');
+        const label = document.getElementById('loggedInTechName') ? document.getElementById('loggedInTechName').innerText : '';
+        if (currentProfilePicUrlA) {
+            previewImg.src = currentProfilePicUrlA; previewImg.style.display = 'block'; previewFallback.style.display = 'none';
+        } else {
+            previewImg.style.display = 'none'; previewFallback.style.display = 'flex'; previewFallback.innerText = getInitialsA(label);
+        }
+        document.getElementById('profileModalOverlayA').style.display = 'flex';
+    }
+
+    function closeProfileModalA() {
+        document.getElementById('profileModalOverlayA').style.display = 'none';
+    }
+
+    function handleProfilePicSelectedA(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) { alert('Please choose an image file.'); event.target.value = ""; return; }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            selectedProfilePicBase64A = e.target.result;
+            const previewImg = document.getElementById('profilePicPreviewImgA');
+            const previewFallback = document.getElementById('profilePicPreviewFallbackA');
+            previewImg.src = selectedProfilePicBase64A; previewImg.style.display = 'block'; previewFallback.style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function submitProfileUpdateA() {
+        const msgBox = document.getElementById('profileModalMsgA');
+        const currentPassword = document.getElementById('profileCurrentPasswordA').value;
+        const newPassword = document.getElementById('profileNewPasswordA').value;
+        const confirmPassword = document.getElementById('profileConfirmPasswordA').value;
+
+        msgBox.style.display = 'none';
+
+        if (!currentPassword) {
+            msgBox.style.background = "#fee2e2"; msgBox.style.color = "#b91c1c";
+            msgBox.innerText = "❌ Enter your current password to confirm it's you."; msgBox.style.display = 'block';
+            return;
+        }
+        if (newPassword && newPassword !== confirmPassword) {
+            msgBox.style.background = "#fee2e2"; msgBox.style.color = "#b91c1c";
+            msgBox.innerText = "❌ New password and confirmation don't match."; msgBox.style.display = 'block';
+            return;
+        }
+        if (!newPassword && !selectedProfilePicBase64A) {
+            msgBox.style.background = "#fee2e2"; msgBox.style.color = "#b91c1c";
+            msgBox.innerText = "❌ Choose a new photo and/or enter a new password before saving."; msgBox.style.display = 'block';
+            return;
+        }
+
+        const saveBtn = document.getElementById('profileSaveBtnA');
+        saveBtn.disabled = true; saveBtn.innerText = "Saving...";
+
+        const payload = { action: "updateMyProfile", username: currentUsername, currentPassword: currentPassword };
+        if (newPassword) payload.newPassword = newPassword;
+        if (selectedProfilePicBase64A) { payload.imageBase64 = selectedProfilePicBase64A; payload.imageName = currentUsername + "_profile.jpg"; }
+
+        fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(payload) })
+        .then(res => res.json())
+        .then(data => {
+            saveBtn.disabled = false; saveBtn.innerText = "Save Changes";
+            if (data.success) {
+                if (data.profilePicUrl) {
+                    currentProfilePicUrlA = data.profilePicUrl;
+                    updateProfileAvatarUIA();
+                    // Keep the persisted session in sync so a page refresh still shows the new photo.
+                    try {
+                        const saved = JSON.parse(sessionStorage.getItem(AUTH_SESSION_KEY) || '{}');
+                        saved.profilePicUrl = data.profilePicUrl;
+                        sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(saved));
+                    } catch (e) {}
+                }
+                msgBox.style.background = "#d1fae5"; msgBox.style.color = "#065f46";
+                msgBox.innerText = "✅ Updated: " + data.changed.join(", ") + ".";
+                msgBox.style.display = 'block';
+                document.getElementById('profileNewPasswordA').value = "";
+                document.getElementById('profileConfirmPasswordA').value = "";
+                document.getElementById('profileCurrentPasswordA').value = "";
+                selectedProfilePicBase64A = null;
+            } else {
+                msgBox.style.background = "#fee2e2"; msgBox.style.color = "#b91c1c";
+                msgBox.innerText = "❌ " + (data.error || "Could not save changes.");
+                msgBox.style.display = 'block';
+            }
+        })
+        .catch(() => {
+            saveBtn.disabled = false; saveBtn.innerText = "Save Changes";
+            msgBox.style.background = "#fee2e2"; msgBox.style.color = "#b91c1c";
+            msgBox.innerText = "❌ Network error. Please retry."; msgBox.style.display = 'block';
+        });
     }
 
     document.getElementById('loginForm').addEventListener('submit', function(e) {
@@ -1004,8 +3201,8 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
         .then(res => res.json())
         .then(data => {
             if (data.success) {
-                sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ techName: data.techName }));
-                grantAccess(data.techName);
+                sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({ techName: data.techName, username: data.username, role: data.role, profilePicUrl: data.profilePicUrl }));
+                grantAccess(data.techName, data.username, data.role, data.profilePicUrl);
             } else {
                 errBox.innerText = data.error || 'Invalid username or password.';
                 errBox.style.display = 'block';
@@ -1024,14 +3221,14 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
     // ── Filtered Date-Range Report Generator ────────────────────────────
     function generateFilteredReport() {
         if (!currentFilteredJobs || currentFilteredJobs.length === 0) {
-            alert('No jobs match the current filters. Adjust filters and try again.');
+            showToast('No jobs match the current filters. Adjust filters and try again.', 'info');
             return;
         }
         const dateFrom = document.getElementById('fDateFrom').value;
         const dateTo = document.getElementById('fDateTo').value;
         const rangeLabel = (dateFrom || dateTo) ? `${dateFrom || 'Start'} → ${dateTo || 'Today'}` : 'All Dates';
 
-        const stats = { Pending: 0, Ongoing: 0, WarrantyPending: 0, Completed: 0, CantRepair: 0, Returned: 0, WarrantyClaimed: 0 };
+        const stats = { Pending: 0, PendingforQuotation: 0, Ongoing: 0, WarrantyPending: 0, CustomerHold: 0, Completed: 0, CantRepair: 0, Returned: 0, WarrantyClaimed: 0 };
         let totalRevenue = 0;
         currentFilteredJobs.forEach(j => {
             const key = (j.status || '').replace(/\s+/g, '');
@@ -1072,8 +3269,10 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
             <div class="meta">Date Range: <strong>${esc(rangeLabel)}</strong> &nbsp;|&nbsp; Generated: ${esc(new Date().toLocaleString('en-GB'))} &nbsp;|&nbsp; Total Jobs: <strong>${currentFilteredJobs.length}</strong></div>
             <div class="summary">
                 <div>Pending<strong>${stats.Pending}</strong></div>
+                <div>Pending for Quotation<strong>${stats.PendingforQuotation}</strong></div>
                 <div>Ongoing<strong>${stats.Ongoing}</strong></div>
                 <div>Warranty Pending<strong>${stats.WarrantyPending}</strong></div>
+                <div>Customer Hold<strong>${stats.CustomerHold}</strong></div>
                 <div>Completed<strong>${stats.Completed}</strong></div>
                 <div>Can't Repair<strong>${stats.CantRepair}</strong></div>
                 <div>Returned<strong>${stats.Returned}</strong></div>
@@ -1088,11 +3287,190 @@ ${job.totalPrice ? `<br><span style="font-size:11px;color:#059669;font-weight:80
         </body></html>`;
 
         const win = window.open('', '_blank', 'width=950,height=700');
-        if (!win) { alert('Pop-up blocked. Please allow pop-ups to generate the report.'); return; }
+        if (!win) { showToast('Pop-up blocked. Please allow pop-ups to generate the report.', 'error', 6000); return; }
         win.document.open(); win.document.write(reportHtml); win.document.close();
     }
     // ─────────────────────────────────────────────────────────────────────
 </script>
+<!-- ══════════════════════════════════════════════════════════════════════
+     🎂 TECHNICIAN BIRTHDAY CELEBRATION — self-contained add-on
+     Paste this whole block just before </body> in any portal file.
+     It does not touch, rename, or depend on anything else in the page.
+     ══════════════════════════════════════════════════════════════════════ -->
+<style>
+    #bdayOverlay { position: fixed; inset: 0; z-index: 99999; display: none; align-items: center; justify-content: center; }
+    #bdayOverlay.show { display: flex; }
+    #bdayCanvas { position: fixed; inset: 0; z-index: 99998; pointer-events: none; }
+
+    .bday-card {
+        position: relative; z-index: 2; pointer-events: auto;
+        background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #a18cd1 100%);
+        padding: 38px 34px 32px; border-radius: 22px; text-align: center;
+        max-width: 90vw; width: 400px; box-shadow: 0 25px 70px rgba(0,0,0,0.45);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        animation: bdayPopIn 0.55s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes bdayPopIn { 0% { transform: scale(0.4) translateY(40px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+
+    .bday-emoji-row { font-size: 40px; margin-bottom: 6px; animation: bdayWiggle 1.6s ease-in-out infinite; }
+    @keyframes bdayWiggle { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+    .bday-title { font-size: 22px; font-weight: 800; color: #5b21b6; margin: 4px 0 2px; text-shadow: 0 1px 0 rgba(255,255,255,0.6); }
+    .bday-names { font-size: 26px; font-weight: 900; color: #fff; margin: 6px 0 10px; text-shadow: 0 2px 6px rgba(0,0,0,0.25); line-height: 1.3; }
+    .bday-sub { font-size: 13px; color: #3f2d63; font-weight: 600; opacity: 0.9; }
+
+    .bday-close-btn {
+        margin-top: 18px; background: rgba(255,255,255,0.9); color: #5b21b6; border: none;
+        padding: 9px 22px; border-radius: 30px; font-weight: 800; font-size: 12px; letter-spacing: 0.5px;
+        cursor: pointer; text-transform: uppercase; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .bday-close-btn:hover { background: #fff; }
+
+    .bday-balloon {
+        position: absolute; bottom: -40px; width: 34px; height: 44px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        opacity: 0.9; animation: bdayFloat 5.5s ease-in infinite;
+    }
+    .bday-balloon::after {
+        content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 24px;
+        background: rgba(255,255,255,0.5); transform: translateX(-50%);
+    }
+    @keyframes bdayFloat {
+        0%   { transform: translateY(0) translateX(0) rotate(-4deg); opacity: 0.95; }
+        50%  { transform: translateY(-260px) translateX(18px) rotate(4deg); }
+        100% { transform: translateY(-560px) translateX(-10px) rotate(-4deg); opacity: 0; }
+    }
+</style>
+
+<div id="bdayOverlay">
+    <canvas id="bdayCanvas"></canvas>
+    <div class="bday-card" id="bdayCard">
+        <div class="bday-emoji-row">🎉🎂🎈</div>
+        <div class="bday-title">Happy Birthday!</div>
+        <div class="bday-names" id="bdayNamesText">—</div>
+        <div class="bday-sub">Wishing you a fantastic day from the whole team 💙</div>
+        <button class="bday-close-btn" onclick="closeBdayBanner()">Close</button>
+    </div>
+</div>
+
+<script>
+    // ── EDIT THIS LIST ONLY ────────────────────────────────────────────────
+    // Add every technician's name + birthday here (date format: "MM-DD", no year needed).
+    // Anyone can be added, even people not in the system database/login sheet.
+    var TECHNICIAN_BIRTHDAYS = [
+        { name: "Shenaya",              date: "01-08" },
+        { name: "Dasun",                date: "01-09" },
+        { name: "Pasindu Kavishka",     date: "02-24" },
+        { name: "Sachni",               date: "04-12" },
+        { name: "Pradeep Kaushalya",    date: "06-09" },
+        { name: "Anushka Umayanga",     date: "06-28" },
+        { name: "Tenith",               date: "08-08" },
+        { name: "Amidu Hashinsha",      date: "08-19" },
+        { name: "Aravinda Mahesh",      date: "08-20" },
+        { name: "Isuru Lakshitha",      date: "08-20" },
+        { name: "Mrs. Dilani",          date: "08-30" },
+        { name: "W.M. Nayanajith",      date: "09-11" },
+        { name: "Chamith Sandeepa",     date: "09-20" },
+        { name: "Supun Samarasinghe",   date: "09-28" },
+        { name: "Ayesh Harshana",       date: "10-01" },
+        { name: "Ishara Dulan",         date: "10-03" },
+        { name: "Udara",                date: "10-09" },
+        { name: "Dilka Dulakshana",     date: "11-08" },
+        { name: "Charith Hettiarachchi",date: "11-16" },
+        { name: "Sandun Wijayasinghe",  date: "11-24" },
+        { name: "Mr. Laksiri (BOSS)",   date: "11-30" },
+        { name: "Mr. Jagath Kumara",    date: "12-06" }
+    ];
+    // ─────────────────────────────────────────────────────────────────────
+
+    function bdayTodayKey() {
+        var d = new Date();
+        return String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function getTodaysBdayNames() {
+        var todayKey = bdayTodayKey();
+        return TECHNICIAN_BIRTHDAYS.filter(function (p) { return p.date === todayKey; }).map(function (p) { return p.name; });
+    }
+
+    var bdayConfettiRunning = false;
+    function runBdayConfetti() {
+        var canvas = document.getElementById('bdayCanvas');
+        var ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        var colors = ['#ff6b6b', '#ffd166', '#06d6a0', '#4cc9f0', '#a18cd1', '#f72585'];
+        var pieces = [];
+        for (var i = 0; i < 140; i++) {
+            pieces.push({
+                x: Math.random() * canvas.width,
+                y: -20 - Math.random() * canvas.height,
+                w: 6 + Math.random() * 6,
+                h: 8 + Math.random() * 10,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                speed: 2 + Math.random() * 3,
+                drift: (Math.random() - 0.5) * 2,
+                rot: Math.random() * 360,
+                rotSpeed: (Math.random() - 0.5) * 10
+            });
+        }
+        bdayConfettiRunning = true;
+        var startTime = Date.now();
+        function frame() {
+            if (!bdayConfettiRunning) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            var elapsed = Date.now() - startTime;
+            pieces.forEach(function (p) {
+                p.y += p.speed; p.x += p.drift; p.rot += p.rotSpeed;
+                ctx.save();
+                ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+            });
+            if (elapsed < 6000) {
+                requestAnimationFrame(frame);
+            } else {
+                bdayConfettiRunning = false;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+        requestAnimationFrame(frame);
+    }
+
+    function spawnBalloons(card) {
+        var colors = ['#ff6b6b', '#ffd166', '#06d6a0', '#4cc9f0', '#a18cd1', '#f72585'];
+        var positions = [-60, -20, 20, 60, 100, -100];
+        positions.forEach(function (leftOffset, i) {
+            var b = document.createElement('div');
+            b.className = 'bday-balloon';
+            b.style.background = colors[i % colors.length];
+            b.style.left = 'calc(50% + ' + leftOffset + 'px)';
+            b.style.animationDelay = (i * 0.4) + 's';
+            document.getElementById('bdayOverlay').appendChild(b);
+        });
+    }
+
+    function showBdayBanner(names) {
+        document.getElementById('bdayNamesText').innerText = names.join(' & ');
+        document.getElementById('bdayOverlay').classList.add('show');
+        runBdayConfetti();
+        spawnBalloons();
+    }
+
+    function closeBdayBanner() {
+        bdayConfettiRunning = false;
+        document.getElementById('bdayOverlay').classList.remove('show');
+        document.querySelectorAll('.bday-balloon').forEach(function (b) { b.remove(); });
+    }
+
+    // Shows on EVERY page load and refresh, all day long, as long as today matches a birthday.
+    document.addEventListener('DOMContentLoaded', function () {
+        var names = getTodaysBdayNames();
+        if (names.length) {
+            showBdayBanner(names);
+        }
+    });
+</script>
+<!-- ══════════════════════════════ END BIRTHDAY SNIPPET ══════════════════════════════ -->
 
 </body>
 </html>
